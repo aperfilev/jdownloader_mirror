@@ -39,9 +39,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
-import org.appwork.jna.processes.JNAWindowsProcessHandler;
 import org.appwork.processes.ProcessHandler;
 import org.appwork.processes.ProcessInfo;
+import org.appwork.processes.windows.jna.JNAWindowsProcessHandler;
 import org.appwork.serializer.Deser;
 import org.appwork.storage.TypeRef;
 import org.appwork.testframework.AWTest;
@@ -98,11 +98,11 @@ public class TestJNAWIndowqsProcessHandler extends AWTest {
             assertTrue(found != null);
             List<ProcessInfo> list2 = handler.listByPids(Deser.get().convert(pids, TypeRef.INT_ARRAY));
             assertEqualsDeep(list, list2);
-            handler.requestExit(found);
+            handler.terminateRequest(found);
             if (handler.waitForExit(TimeSpan.parse("10s"), found).size() > 0) {
                 throw new Exception("Could not kill");
             }
-            assertFalse(handler.requestExit(found));
+            assertFalse(handler.terminateRequest(found));
             list.remove(found);
             List<ProcessInfo> list3 = handler.listByPids(Deser.get().convert(pids, TypeRef.INT_ARRAY));
             assertEqualsDeep(list, list3);
@@ -128,11 +128,11 @@ public class TestJNAWIndowqsProcessHandler extends AWTest {
             }
         }
         assertTrue(instance != null);
-        assertTrue(handler.destroy(instance));
+        assertTrue(handler.terminateForced(instance, -1));
         if (handler.waitForExit(TimeSpan.parse("10s"), instance).size() > 0) {
             throw new Exception("Could not kill");
         }
-        assertFalse(handler.requestExit(instance));
+        assertFalse(handler.terminateRequest(instance));
         List<ProcessInfo> list2 = handler.listByPath(CrossSystem.getJavaBinary());
         list.remove(instance);
         assertEqualsDeep(list2, list);
@@ -167,7 +167,7 @@ public class TestJNAWIndowqsProcessHandler extends AWTest {
             }
             Thread.sleep(1000);
         }
-        handler.requestExit(instance);
+        handler.terminateRequest(instance);
         assertTrue(received.get());
         List<ProcessInfo> remaining;
         if ((remaining = handler.waitForExit(TimeSpan.parse("10s"), instance)).size() > 0) {
@@ -175,7 +175,7 @@ public class TestJNAWIndowqsProcessHandler extends AWTest {
         }
         List<ProcessInfo> list2 = handler.listByPath(CrossSystem.getJavaBinary());
         list.remove(instance);
-        assertFalse(handler.requestExit(instance));
+        assertFalse(handler.terminateRequest(instance));
         assertEqualsDeep(list2, list);
     }
 

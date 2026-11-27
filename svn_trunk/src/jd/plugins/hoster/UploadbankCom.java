@@ -115,11 +115,11 @@ public class UploadbankCom extends XFileSharingProBasic {
     }
 
     @Override
-    public String[] scanInfo(final String[] fileInfo) {
+    public String[] scanInfo(final String html, final String[] fileInfo) {
         /* 2020-01-21: Special */
-        super.scanInfo(fileInfo);
+        super.scanInfo(html, fileInfo);
         if (StringUtils.isEmpty(fileInfo[0])) {
-            fileInfo[0] = new Regex(correctedBR, "<b>Name\\s*:([^<>\"]+)</b>").getMatch(0);
+            fileInfo[0] = new Regex(html, "<b>Name\\s*:([^<>\"]+)</b>").getMatch(0);
         }
         return fileInfo;
     }

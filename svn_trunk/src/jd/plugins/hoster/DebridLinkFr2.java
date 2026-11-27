@@ -563,8 +563,7 @@ public class DebridLinkFr2 extends PluginForHost {
         if (account == null) {
             return false;
         } else {
-            mhm.runCheck(account, link);
-            return true;
+            return super.canHandle(link, account);
         }
     }
 
@@ -578,7 +577,9 @@ public class DebridLinkFr2 extends PluginForHost {
                 hostHasReachedQuotaLimit(link.getHost(), true);
             }
         }
-        mhm.runCheck(account, link);
+        if (!canHandle(link, account)) {
+            throw new PluginException(LinkStatus.ERROR_RETRY, "Host is not available for this account");
+        }
         this.login(account, false);
         if (!attemptStoredDownloadurlDownload(link)) {
             boolean enteredCorrectPassword = false;

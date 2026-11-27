@@ -7,6 +7,9 @@ import java.awt.Image;
 import java.awt.RenderingHints;
 import java.awt.geom.AffineTransform;
 import java.net.URL;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
 
 import javax.swing.Icon;
 import javax.swing.JComponent;
@@ -14,6 +17,7 @@ import javax.swing.JComponent;
 import org.appwork.resources.DefaultIconFactory;
 import org.appwork.utils.DebugMode;
 import org.appwork.utils.images.AbstractIconPipe;
+import org.appwork.utils.images.ModificationType;
 import org.appwork.utils.images.ScalableIcon;
 
 public class FlatLafIconFactory extends DefaultIconFactory {
@@ -22,9 +26,15 @@ public class FlatLafIconFactory extends DefaultIconFactory {
             super(urlToIcon);
         }
 
-        public void paintIcon(final Component c, final Graphics g, final int x, final int y, Icon parent) {
+        @Override
+        public Set<ModificationType> getModifications() {
+            return Collections.singleton(ModificationType.NONE);
+        }
+
+        @Override
+        public void paintIcon(final Component c, final Graphics g, final int x, final int y, List<Icon> parents) {
             if (this.delegate instanceof ScalableIcon) {
-                paintDelegate(c, g, x, y);
+                paintDelegate(c, g, x, y, parents);
                 return;
             }
             // brauchen wir das noch?
@@ -34,13 +44,13 @@ public class FlatLafIconFactory extends DefaultIconFactory {
             final double scaleY = currentTransform.getScaleY();
             if (scaleX == 1.0 && scaleY == 1.0) {
                 // no scaling;
-                this.delegate.paintIcon(c, g, x, y);
+                paintDelegate(c, g, x, y, parents);
                 return;
             }
             Object restore = ((Graphics2D) g).getRenderingHint(RenderingHints.KEY_INTERPOLATION);
             try {
                 ((Graphics2D) g).setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-                this.delegate.paintIcon(c, g, x, y);
+                paintDelegate(c, g, x, y, parents);
             } finally {
                 if (restore == null) {
                     restore = RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR;
@@ -54,8 +64,8 @@ public class FlatLafIconFactory extends DefaultIconFactory {
     }
 
     @Override
-    public Icon urlToNonImageIcon(final URL url, final int w, final int h) {
-        Icon mayBeNull = super.urlToNonImageIcon(url, w, h);
+    public Icon urlToVectorIcon(final URL url, final int w, final int h) {
+        Icon mayBeNull = super.urlToVectorIcon(url, w, h);
         if (mayBeNull == null) {
             return null;
         }

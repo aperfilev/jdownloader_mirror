@@ -142,10 +142,10 @@ public class GounlimitedTo extends XFileSharingProBasic {
     }
 
     @Override
-    public String[] scanInfo(final String[] fileInfo) {
+    public String[] scanInfo(final String html, final String[] fileInfo) {
         /* 2020-02-04: Prefer filename from other place as it sometimes contains more details than what template plugin would grab. */
-        super.scanInfo(fileInfo);
-        final String better_filename = new Regex(correctedBR, "<h2 class=\"the_title mb-2\">([^<>\"]+)</h2>").getMatch(0);
+        super.scanInfo(html, fileInfo);
+        final String better_filename = new Regex(html, "<h2 class=\"the_title mb-2\">([^<>\"]+)</h2>").getMatch(0);
         if (better_filename != null) {
             logger.info("Found better_filename");
             fileInfo[0] = better_filename;
@@ -166,8 +166,8 @@ public class GounlimitedTo extends XFileSharingProBasic {
     }
 
     @Override
-    protected void checkErrors(final Browser br, final String html, final DownloadLink link, final Account account, final boolean checkAll) throws NumberFormatException, PluginException {
-        super.checkErrors(br, html, link, account, checkAll);
+    protected void checkErrors(final Browser br, final String html, final DownloadLink link, final Account account) throws NumberFormatException, PluginException {
+        super.checkErrors(br, html, link, account);
         if (br.containsHTML("No such file=")) {
             /* 2024-05-27: Special offline: Broken download of original file [looks like offline] */
             throw new PluginException(LinkStatus.ERROR_FILE_NOT_FOUND, "Server error 'No such file'");
@@ -179,10 +179,10 @@ public class GounlimitedTo extends XFileSharingProBasic {
      * "404 this video was removed" animation on play button click.
      */
     @Override
-    public AvailableStatus requestFileInformationWebsite(final DownloadLink link, final Account account, final boolean downloadsStarted) throws Exception {
-        final AvailableStatus status = super.requestFileInformationWebsite(link, account, downloadsStarted);
+    public AvailableStatus requestFileInformationWebsite(final DownloadLink link, final Account account) throws Exception {
+        final AvailableStatus status = super.requestFileInformationWebsite(link, account);
         logger.info("File appears to be online --> Let's deep-check");
-        final String dllink = this.getDllink(link, account, br, correctedBR);
+        final String dllink = this.getDllink(link, account, br, getCorrectBR(br));
         if (!StringUtils.isEmpty(dllink)) {
             /* Get- and set filesize from directurl */
             boolean dllink_is_valid = false;
@@ -222,7 +222,7 @@ public class GounlimitedTo extends XFileSharingProBasic {
             } catch (final Exception e) {
                 /* Failure */
                 logger.log(e);
-                if (downloadsStarted) {
+                if (Thread.currentThread() == link.getDownloadLinkController()) {
                     throw e;
                 }
             } finally {
@@ -245,7 +245,7 @@ public class GounlimitedTo extends XFileSharingProBasic {
     protected String getDllinkViaOfficialVideoDownload(final Browser br, final DownloadLink link, final Account account, final boolean returnFilesize) throws Exception {
         String result = super.getDllinkViaOfficialVideoDownload(br, link, account, returnFilesize);
         if (result == null) {
-            this.checkErrors(br, br.getRequest().getHtmlCode(), link, account, false);
+            this.checkErrors(br, br.getRequest().getHtmlCode(), link, account);
         }
         return result;
     }

@@ -562,6 +562,31 @@ public class JNAWindowsProcessHandler implements ProcessHandler {
         return true;
     }
 
+    /**
+     * Returns true if all non-null processes are still running, checking their identities as well as their PIDs.
+     */
+    @Override
+    public boolean isProcessesAlive(ProcessInfo... infos) {
+        if (infos == null || infos.length == 0) {
+            return true;
+        }
+        try {
+            for (ProcessInfo info : infos) {
+                if (info != null && listByProcessInfo(info).isEmpty()) {
+                    return false;
+                }
+            }
+            return true;
+        } catch (IOException e) {
+            LogV3.log(e);
+            return false;
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            LogV3.log(e);
+            return false;
+        }
+    }
+
     private boolean isRunning(ProcessInfo... proccesses) throws IOException {
         try {
             return listByProcessInfo(proccesses).size() > 0;

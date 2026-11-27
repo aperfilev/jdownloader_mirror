@@ -24,6 +24,8 @@ import org.jdownloader.plugins.components.antiDDoSForHost;
 
 @HostPlugin(revision = "$Revision: 52649 $", interfaceVersion = 3, names = { "discuss.eroscripts.com" }, urls = { "https?://discuss\\.eroscripts\\.com/uploads/([\\w\\-/]+)" })
 public class EroScriptsCom extends antiDDoSForHost {
+    public static final String FETCH_IMAGES    = "FETCH_IMAGES";
+    public static final String SMART_FILENAMES = "SMART_FILENAMES";
 
     /** Cookie name used to persist the Discourse session. */
     private static final String COOKIE_ID = "_forum_session";

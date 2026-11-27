@@ -35,6 +35,7 @@ import jd.plugins.AccountInvalidException;
 import jd.plugins.AccountRequiredException;
 import jd.plugins.DownloadLink;
 import jd.plugins.DownloadLink.AvailableStatus;
+import jd.plugins.DefaultEditAccountPanelAPIKeyLogin;
 import jd.plugins.HostPlugin;
 import jd.plugins.LinkStatus;
 import jd.plugins.PluginException;
@@ -101,14 +102,15 @@ public class TransferChomikujPl extends PluginForHost {
         if (account == null) {
             return false;
         } else {
-            mhm.runCheck(account, link);
-            return true;
+            return super.canHandle(link, account);
         }
     }
 
     @Override
     public void handleMultiHost(final DownloadLink link, final Account account) throws Exception {
-        mhm.runCheck(account, link);
+        if (!canHandle(link, account)) {
+            throw new PluginException(LinkStatus.ERROR_RETRY, "Host is not available for this account");
+        }
         final String directlinkProperty = this.getHost() + "directlink";
         if (!attemptStoredDownloadurlDownload(link, directlinkProperty)) {
             this.login(account, true);
@@ -300,6 +302,11 @@ public class TransferChomikujPl extends PluginForHost {
         @Override
         public JComponent getComponent() {
             return this;
+        }
+
+        @Override
+        public boolean handleClipboardAutoFill() {
+            return DefaultEditAccountPanelAPIKeyLogin.handleClipboardAutoFill(pass, null, null);
         }
 
         @Override

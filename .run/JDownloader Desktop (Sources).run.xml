@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="JDownloader Desktop (Sources)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="org.jdownloader.launcher.JDLauncher" />
+    <module name="svn-trunk" />
+    <option name="SHORTEN_COMMAND_LINE" value="ARGS_FILE" />
+    <option name="VM_PARAMETERS" value="-DROOT=&quot;$PROJECT_DIR$\svn_trunk\dev&quot;" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$\svn_trunk\dev" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

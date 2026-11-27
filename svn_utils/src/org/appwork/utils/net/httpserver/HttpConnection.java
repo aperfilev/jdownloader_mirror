@@ -54,13 +54,13 @@ import org.appwork.utils.Joiner;
 import org.appwork.utils.Regex;
 import org.appwork.utils.StringUtils;
 import org.appwork.utils.Time;
-import org.appwork.utils.duration.TimeSpan;
 import org.appwork.utils.net.CountingInputStream;
 import org.appwork.utils.net.CountingInputStreamInterface;
 import org.appwork.utils.net.HTTPHeader;
 import org.appwork.utils.net.HeaderCollection;
 import org.appwork.utils.net.httpconnection.HTTPConnectionUtils;
 import org.appwork.utils.net.httpconnection.RequestMethod;
+import org.appwork.utils.net.httpconnection.TrustResult;
 import org.appwork.utils.net.httpserver.handler.ExtendedHttpRequestHandler;
 import org.appwork.utils.net.httpserver.handler.HttpProxyHandler;
 import org.appwork.utils.net.httpserver.handler.HttpRequestHandler;
@@ -95,6 +95,8 @@ import org.appwork.utils.net.httpserver.responses.HttpResponse;
  *
  */
 public class HttpConnection implements HttpConnectionRunnable, RawHttpConnectionInterface {
+    private HttpRequest.HTTP_VERSION requestHttpVersion = HttpRequest.HTTP_VERSION.UNKNOWN;
+
     @Deprecated
     // will be removed by daniel
     public static enum HttpConnectionType {
@@ -351,6 +353,7 @@ public class HttpConnection implements HttpConnectionRunnable, RawHttpConnection
         }
         // TOTO: requestLine may be "" in some cases (chrome pre connection...?)
         final RequestMethod connectionType = this.parseConnectionType(requestLine);
+        this.requestHttpVersion = HttpRequest.HTTP_VERSION.parse(new Regex(requestLine, "\\s+.+\\s+(HTTP/([0-9\\.]+))").getMatch(0));
 
         String requestedURL = new Regex(requestLine, HttpConnection.REQUESTLINE).getMatch(0);
         if (!StringUtils.startsWithCaseInsensitive(requestedURL, "/")) {
@@ -514,7 +517,7 @@ public class HttpConnection implements HttpConnectionRunnable, RawHttpConnection
             CorsHandler corsHandler = server.getCorsHandler();
             // Only add CORS headers if CORS is enabled
             if (corsHandler != null) {
-                corsHandler.addCorsHeaders(request.getRequestHeaders(), response.getResponseHeaders());
+                corsHandler.addCorsHeaders(request, response);
             }
         }
 
@@ -606,9 +609,9 @@ public class HttpConnection implements HttpConnectionRunnable, RawHttpConnection
             return;
         }
         long breakAt = 0;
-        final TimeSpan timeout = limits.getDrainInputStreamTimeout();
-        if (timeout != null && timeout.isMoreThan(TimeSpan.ZERO)) {
-            breakAt = Time.systemIndependentCurrentJVMTimeMillis() + timeout.toMillis();
+        final long timeout = limits.getDrainInputStreamTimeout();
+        if (timeout > 0) {
+            breakAt = Time.systemIndependentCurrentJVMTimeMillis() + timeout;
         }
         final long maxDrain = limits.getMaxDrainInputStreamBytes();
         // Check if we would exceed drain limits
@@ -793,7 +796,7 @@ public class HttpConnection implements HttpConnectionRunnable, RawHttpConnection
                 configure(request, response);
             }
 
-            server.validateRequest(request);
+            server.validateRequest(request, response);
 
             if (this.deferRequest(request)) {
                 closeConnection = false;
@@ -928,21 +931,43 @@ public class HttpConnection implements HttpConnectionRunnable, RawHttpConnection
         return ret;
     }
 
-    public static interface ConnectionHook {
+    public static interface ConnectionHook extends HttpServerConnection.ConnectionHook {
         /**
          * @param httpConnection
          */
         void onBeforeSendHeaders(HttpResponse response);
     }
 
-    private ConnectionHook hook;
+    private HttpServerConnection.ConnectionHook hook;
 
-    public ConnectionHook getHook() {
+    public HttpServerConnection.ConnectionHook getHook() {
         return hook;
     }
 
-    public void setHook(ConnectionHook hook) {
+    public void setHook(HttpServerConnection.ConnectionHook hook) {
         this.hook = hook;
+    }
+
+    @Override
+    public HttpRequest.HTTP_VERSION getHTTPVersion() {
+        return requestHttpVersion;
+    }
+
+    @Override
+    public boolean isSSL() {
+        return clientSocket instanceof javax.net.ssl.SSLSocket;
+    }
+
+    @Override
+    public TrustResult getTrustResult() {
+        /* This legacy connection does not collect client-certificate trust results. */
+        return null;
+    }
+
+    @Override
+    public TimingContext getTimingContext() {
+        /* Socket accept timing is only tracked by HttpServerConnection. */
+        return null;
     }
 
     /**
@@ -957,7 +982,7 @@ public class HttpConnection implements HttpConnectionRunnable, RawHttpConnection
 
             try {
                 final OutputStream out = this.getRawOutputStream();
-                final ConnectionHook lHook = hook;
+                final HttpServerConnection.ConnectionHook lHook = hook;
                 if (lHook != null) {
                     lHook.onBeforeSendHeaders(response);
                 }

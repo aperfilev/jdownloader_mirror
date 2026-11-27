@@ -55,10 +55,7 @@ public class ClipHunterCom extends PluginForHost {
     private static final String    ALLOW_720P    = "ALLOW_720P";
     private static final String    ALLOW_1080P   = "ALLOW_1080P";
     private static final String    FASTLINKCHECK = "FASTLINKCHECK";
-    /**
-     * sync with decrypter
-     */
-    public static final String[][] qualities     = jd.plugins.decrypter.ClipHunterComDecrypt.qualities;
+    public static final String[][] qualities     = { { "_fhd.mp4", "p1080.mp4" }, { "_hd.mp4", "_p720.mp4", "p720.mp4" }, { "_h.flv", "_p540.mp4", "540p.flv" }, { "_p.mp4", "_p480.mp4", "480p.mp4", "_p.mp4" }, { "_l.flv", "_p360.mp4", "360pflv.flv" }, { "_i.mp4", "360p.mp4" }, { "unknown", "_s.flv", "_p.mp4" } };
 
     @Override
     public String getAGBLink() {

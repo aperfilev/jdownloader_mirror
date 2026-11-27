@@ -94,15 +94,16 @@ public class DebridFileCom extends PluginForHost {
         if (account == null) {
             return false;
         } else {
-            mhm.runCheck(account, link);
-            return true;
+            return super.canHandle(link, account);
         }
     }
 
     @Override
     public void handleMultiHost(final DownloadLink link, final Account account) throws Exception {
         prepBR(this.br);
-        mhm.runCheck(account, link);
+        if (!canHandle(link, account)) {
+            throw new PluginException(LinkStatus.ERROR_RETRY, "Host is not available for this account");
+        }
         if (!attemptStoredDownloadurlDownload(link)) {
             br.setFollowRedirects(true);
             this.loginWebsite(account, false);
@@ -181,7 +182,7 @@ public class DebridFileCom extends PluginForHost {
         } else {
             /* Free or plugin failure */
             account.setType(AccountType.FREE);
-            ai.setTrafficMax("10 GB");
+            ai.setTrafficMax(SizeFormatter.getSize("10 GB"));
         }
         account.setMaxSimultanDownloads(maxdownloads);
         if (trafficleftStr == null) {

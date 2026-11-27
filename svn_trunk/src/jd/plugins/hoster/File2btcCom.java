@@ -121,7 +121,7 @@ public class File2btcCom extends PluginForHost {
                 filetitle = Encoding.htmlDecode(filetitle.trim());
                 /* Add missing file-extension for videos if needed. */
                 if (br.containsHTML("type=\"video/mp4\"")) {
-                    filetitle = this.correctOrApplyFileNameExtension(filetitle, ".mp4");
+                    filetitle = this.correctOrApplyFileNameExtension(filetitle, ".mp4", null);
                 }
                 link.setName(filetitle);
             }
@@ -273,7 +273,7 @@ public class File2btcCom extends PluginForHost {
         login(account, true);
         final String spaceUsed = br.getRegex("Storage:\\s*<br>\\s*<font [^>]*>\\s*(\\d+ [^/<]+)").getMatch(0);
         if (spaceUsed != null) {
-            ai.setUsedSpace(spaceUsed.trim());
+            ai.setUsedSpace(SizeFormatter.getSize(spaceUsed.trim()));
         }
         final Regex trafficToday = br.getRegex("Traffic Today:\\s*<br>\\s*<font [^>]*>\\s*(\\d+ [^/]+)/([^<]+)");
         final String trafficUsed = trafficToday.getMatch(0);

@@ -27,7 +27,6 @@ org\appwork\utils\swing\dialog\ExtFileChooserDialog$1.class
 org\appwork\swing\components\TextComponentInterface.class
 org\appwork\utils\os\WindowsUtils$SID$42.class
 org\appwork\exceptions\TODOException.class
-org\appwork\utils\net\httpconnection\tests\CertificateFactoryBridge.class
 org\appwork\swing\exttable\columns\ExtEuroColumn$1.class
 org\appwork\builddecision\BuildDecisions$BuildDecisionInfo.class
 org\appwork\testframework\ClassCollectorSpeedTest.class
@@ -64,7 +63,6 @@ org\appwork\utils\StringJoiner.class
 org\appwork\utils\ZipContentHasher$Customizer.class
 org\appwork\propertystate\PropertyState.class
 org\appwork\utils\net\httpclient\HttpClient$RequestContext$2.class
-org\appwork\utils\net\httpserver\tests\SSLHttpServerTest$1.class
 org\appwork\testframework\CLIArgs.class
 org\appwork\screenshot\ScreenShooter$3.class
 org\appwork\utils\swing\locator\RememberAbsoluteLocator.class
@@ -74,7 +72,6 @@ org\appwork\utils\net\httpconnection\HTTPConnectionFactory$1.class
 org\appwork\storage\simplejson\mapper\JSonMapper.class
 org\appwork\testframework\tests\SourceParserPostBuildTest$1.class
 org\appwork\utils\os\SecuritySoftwareResponse.class
-org\appwork\utils\os\tests\WindowsCertUtilsTest$2.class
 org\appwork\swing\exttable\columns\ExtCheckColumn$1.class
 org\appwork\jna\MIB_TCPROW2.class
 org\appwork\timetracker\TimeTracker.class
@@ -101,7 +98,6 @@ org\appwork\utils\os\WindowsUtils$SID$38.class
 org\appwork\remoteapi\docsv2\DocsV2APIInterface.class
 org\appwork\utils\swing\tests\EDTTest$1$1.class
 org\appwork\jna\windows\Shell32Ext.class
-org\appwork\utils\net\httpserver\tests\HttpServerCorsTest.class
 org\appwork\utils\NameInterface.class
 org\appwork\utils\swing\SlowEDTDetector$2.class
 org\appwork\utils\net\httpconnection\HTTPConnectionUtils$3.class
@@ -117,7 +113,6 @@ org\appwork\utils\net\ftpserver\FtpException.class
 org\appwork\storage\config\swing\models\ConfigFloatSpinnerModel$2.class
 org\appwork\testframework\TestJREProvider.class
 org\appwork\testframework\TestJREProvider$2.class
-org\appwork\utils\net\httpserver\tests\HttpServerRemoteAPITest.class
 org\appwork\utils\event\predefined\changeevent\ChangeListener.class
 org\appwork\app\gui\copycutpaste\CopyPasteSupport.class
 org\appwork\utils\logging2\sendlogs\LogModel$4.class
@@ -134,14 +129,11 @@ org\appwork\utils\swing\dialog\LoginRegisterDialog.class
 org\appwork\moncompare\Condition$NumberOp$OP.class
 org\appwork\processes\LazyProcessInfo.class
 org\appwork\utils\net\httpclient\HttpClient.class
-org\appwork\utils\net\httpserver\tests\HttpServerRequestSizeLimitsTest.class
-org\appwork\utils\net\httpserver\tests\JNAWindowsTrustProviderTest$3.class
 org\appwork\swing\exttable\ExtTable$10$1.class
 org\appwork\testframework\ConditionedArgs.class
 org\appwork\utils\reflection\CompiledType$AbstractNameScheme.class
 org\appwork\utils\net\httpconnection\trust\JNAWindowsTrustResult.class
 org\appwork\utils\logging2\extmanager\Log.class
-org\appwork\utils\net\httpserver\tests\HttpServerMethodValidationTest$1$1.class
 org\appwork\utils\ReflectionUtils$InvokeMethodLookup.class
 org\appwork\utils\net\httpconnection\HTTPProxyHTTPConnectionImpl$3.class
 org\appwork\storage\JSonStorage$4.class
@@ -187,7 +179,6 @@ org\appwork\utils\net\AutoWrapInflaterInputStream$1.class
 org\appwork\utils\net\httpconnection\HTTPProxyStorable.class
 org\appwork\utils\net\ftpserver\FTPUser.class
 org\appwork\storage\flexijson\mapper\FlexiJSonMapper$4.class
-org\appwork\utils\os\tests\TestLaunchViaScheduler.class
 org\appwork\utils\swing\dialog\FilePreview$3.class
 org\appwork\utils\swing\dialog\InputObserver.class
 org\appwork\utils\StringUtils$Stringifier.class
@@ -207,6 +198,7 @@ org\appwork\swing\components\tooltips\TooltipTextDelegateFactory.class
 org\appwork\utils\singleapp\Response.class
 org\appwork\jna\windows\MIB_TCPROW2.class
 org\appwork\utils\swing\dialog\Dialog$2.class
+org\appwork\utils\net\httpserver\SSLConnectionWrapper.class
 org\appwork\moncompare\fromjson\FlexiConditionMapper.class
 org\appwork\storage\config\swing\models\ConfigShortSpinnerModel$2.class
 org\appwork\txtresource\TranslationFactory$1.class
@@ -256,7 +248,6 @@ org\appwork\utils\net\httpconnection\proxy\WindowsProxyUtils.class
 org\appwork\io\streams\signature\MacDigester.class
 org\appwork\storage\mapper\AbstractJsonMapper.class
 org\appwork\uio\ComboBoxDialogInterface.class
-org\appwork\utils\net\httpconnection\tests\TestSocksProxyServer$2.class
 org\appwork\storage\simplejson\mapper\MapperException.class
 org\appwork\storage\tests\BasicMapperTestFlexiJSON$1$1.class
 org\appwork\storage\tests\JsonDEserializerTests$TestObjSelfSerializer$1.class
@@ -283,10 +274,10 @@ org\appwork\utils\net\httpconnection\NativeHTTPConnectionImpl$5.class
 org\appwork\csv\CSVBuilder.class
 org\appwork\utils\swing\dialog\ConfirmDialog.class
 org\appwork\storage\simplejson\ParserException.class
-org\appwork\utils\net\httpserver\tests\HttpServerTestBase.class
 org\appwork\controlling\StateMachineInterface.class
 org\appwork\storage\config\WeakHashSet$WeakHashSetElement.class
 org\appwork\utils\singleapp\SingleAppInstance$IncompleteResponseException.class
+org\appwork\utils\net\httpserver\HttpConnection$2.class
 org\appwork\processes\ProcessInfo.class
 org\appwork\utils\event\basic\CoreDelegate.class
 org\appwork\jna\windows\structs\ICONINFO.class
@@ -297,7 +288,6 @@ org\appwork\utils\os\WindowsUtils$SID$33.class
 org\appwork\storage\flexijson\tests\ParserTest$2.class
 org\appwork\utils\os\WindowsUtils$SID$60.class
 org\appwork\storage\simplejson\mapper\test\CharJSONTest.class
-org\appwork\utils\net\httpconnection\tests\CertificateFactoryTest.class
 org\appwork\utils\swing\dialog\ModdedJFileChooser.class
 org\appwork\utils\zip\tests\SignedZipsTest$4.class
 org\appwork\utils\os\WindowsUtils$AccessPermission$23.class
@@ -359,7 +349,6 @@ org\appwork\processes\jna\tests\TestJNANonWMIWindowsProcessHandler$3.class
 org\appwork\swing\components\tooltips\config\ExtTooltipSettings.class
 org\appwork\storage\config\annotations\CustomStorageName.class
 org\appwork\utils\os\WindowsUtils$SID$6.class
-org\appwork\utils\net\httpconnection\tests\SSLTrustProviderTestBase$TestSSLSocketStreamFactory.class
 org\appwork\txtresource\LocaleMap.class
 org\appwork\utils\processes\command\Command.class
 org\appwork\utils\os\windows\execute\tests\RunAsHelperSecurityTestSupport$CreateTestWindowsUserTask.class
@@ -450,7 +439,6 @@ org\appwork\controlling\StateViolationException.class
 org\appwork\utils\os\WindowsUtils$SID$10.class
 org\appwork\dependencies\DependencyInfo$1.class
 org\appwork\utils\encoding\HTMLTranscoder.class
-org\appwork\utils\net\httpserver\tests\SSLHttpServerTest$ClientCertCheckHandler.class
 org\appwork\utils\os\windows\execute\RunAsHelper.class
 org\appwork\storage\tests\BasicMapperSimpleMapper.class
 org\appwork\swing\components\ide\ExtPasswordFieldExample$1$1.class
@@ -466,7 +454,6 @@ org\appwork\utils\swing\dialog\AbstractDialog$14.class
 org\appwork\storage\StorableConditionalType.class
 org\appwork\storage\StorableValidator$FallbackKeyException.class
 org\appwork\utils\os\WindowsUtils$AccessPermissionEntry.class
-org\appwork\utils\net\httpconnection\tests\TestHttpProxyServer$3.class
 org\appwork\utils\net\httpconnection\trust\MacTrustProvider.class
 org\appwork\utils\logging2\LogAdapter.class
 org\appwork\swing\components\circlebar\ide\CircledProgressBarExample$1$1$4$1.class
@@ -475,7 +462,6 @@ org\appwork\processes\jna\tests\TestJNANonWMIWindowsProcessHandler$4.class
 org\appwork\utils\io\J7FileList$3.class
 org\appwork\utils\net\httpconnection\trust\ide\RootCertificateTrustValidator$4.class
 org\appwork\txtresource\Translateable.class
-org\appwork\utils\net\httpconnection\tests\CompositeTrustProviderTest.class
 org\appwork\testframework\tests\TestRunAsHelper$RunUACElevatedFromElevatedTask.class
 org\appwork\utils\os\windows\execute\tests\RunAsHelperSysEnvUacElevatedTest$1.class
 org\appwork\storage\tests\RemoteAPI1InterfaceValidator.class
@@ -485,7 +471,6 @@ org\appwork\storage\validator\classvalidator\StorableValidClassValidator$Invalid
 org\appwork\utils\net\httpconnection\trust\ccadb\tests\CCADBCertificateVerificationTest$CrtshInfo.class
 org\appwork\testframework\tests\TestRunAsAdminTask$3$1.class
 org\appwork\utils\net\DownloadProgress.class
-org\appwork\utils\net\httpconnection\tests\VerifySSLHostnameTest.class
 org\appwork\utils\tests\WeakObjectCacheTest$1.class
 org\appwork\net\protocol\http\HTTPConstants$ResponseCode.class
 org\appwork\utils\net\httpserver\handler\ExtendedHttpRequestHandler.class
@@ -493,7 +478,6 @@ org\appwork\utils\net\httpconnection\SSLSocketStreamFactory18$1.class
 org\appwork\testframework\executer\AdminHelperProcess$3$1.class
 org\appwork\storage\config\annotations\LabelInterface$1.class
 org\appwork\utils\sms\SMS77Message$TYPE.class
-org\appwork\utils\net\httpconnection\tests\TestHttpProxyServer.class
 org\appwork\swing\exttable\columns\ExtComponentColumn$1.class
 org\appwork\utils\InMemoryJarClassLoader$2$1.class
 org\appwork\utils\swing\windowmanager\WindowsWindowManager$1.class
@@ -674,7 +658,6 @@ org\appwork\utils\net\httpconnection\trust\CustomTrustProvider.class
 org\appwork\utils\os\WindowsUtils$SID$70.class
 org\appwork\utils\os\windows\execute\tests\RunAsHelperSysCwdTest$ElevatedAdminSessionOwnerWorkingDirTask$2.class
 org\appwork\testframework\executer\AdminRunner.class
-org\appwork\utils\net\httpconnection\tests\CertificateFactory$ServerCertificateResult.class
 org\appwork\testframework\tests\ScanHeaderTest.class
 org\appwork\processes\jna\ide\ComparePerformance.class
 org\appwork\utils\io\J7FileList$2.class
@@ -682,7 +665,6 @@ org\appwork\utils\extioexceptions\CouldNotDeleteFileExtIOException.class
 org\appwork\utils\swing\dialog\ComboBoxDialog.class
 org\appwork\utils\net\httpconnection\Socks4HTTPConnectionImpl$1.class
 org\appwork\utils\net\httpclient\HttpClient$2.class
-org\appwork\utils\os\tests\TestWindowsUtils$1.class
 org\appwork\utils\net\usenet\UUInputStream.class
 org\appwork\utils\net\httpconnection\HTTPProxyUtils$2.class
 org\appwork\testframework\executer\AdminHelperProcess$2.class
@@ -705,7 +687,6 @@ org\appwork\utils\encoding\Base64.class
 org\appwork\remoteapi\docsv2\DocsV2DefinitionBuilder$3.class
 org\appwork\utils\ReflectionUtils$1.class
 org\appwork\swing\exttable\columns\ExtPasswordEditorColumn.class
-org\appwork\utils\net\httpconnection\tests\HTTPSIntegrationTest.class
 org\appwork\moncompare\Condition$MultiplyOp.class
 org\appwork\swing\components\IDWrapper.class
 org\appwork\storage\flexijson\mapper\interfacestorage\InterfaceStorage.class
@@ -726,13 +707,12 @@ org\appwork\resources\ide\AWIconCleanUP$1.class
 org\appwork\utils\net\LineParsingInputStream.class
 org\appwork\storage\config\annotations\RequiresRestart.class
 org\appwork\storage\FlexiJSonBridge$ExtFlexiJsonMapper$2.class
-org\appwork\utils\net\httpserver\tests\SSLHttpServerTest$2.class
 org\appwork\utils\images\AlignVertical.class
-org\appwork\utils\net\httpconnection\tests\SSLTrustProviderTestBase$1$1$1.class
 org\appwork\utils\singleapp\UncheckableInstanceException.class
 org\appwork\utils\extioexceptions\CouldNotCreateDirectoryExtIOException.class
 org\appwork\storage\flexijson\KeyValueElement.class
 org\appwork\storage\simplejson\mapper\FlexiDeligateMapper.class
+org\appwork\utils\net\httpserver\HttpConnection.class
 org\appwork\utils\net\Base64InputStream.class
 org\appwork\storage\simplejson\mapper\test\TestClass$1.class
 org\appwork\storage\flexijson\mapper\interfacestorage\InterfaceStorage$1.class
@@ -753,13 +733,12 @@ org\appwork\storage\converter\JsonConverterForSerialization.class
 org\appwork\jna\windows\interfaces\IPropertyStore.class
 org\appwork\utils\net\httpconnection\SSLSocketStreamOptionsModifier.class
 org\appwork\storage\tests\AbstractMapperTest$1.class
+org\appwork\utils\net\httpconnection\NativeSSLSocketStreamFactory$1.class
 org\appwork\utils\net\httpserver\requests\HeadRequest.class
 org\appwork\utils\net\ftpserver\FtpNotLoginException.class
 org\appwork\swing\exttable\SelectionHighlighter.class
-org\appwork\utils\net\httpserver\tests\SSLHttpServerTest$TestSSLHttpServer.class
 org\appwork\moncompare\Condition$InOp.class
 org\appwork\testframework\tests\TestRunAsNonElevatedUserFromAdmin$2.class
-org\appwork\utils\net\httpconnection\tests\SSLTrustProviderTestBase$1$1.class
 org\appwork\remoteapi\annotations\AllowResponseAccess.class
 org\appwork\remoteapi\annotations\ApiNamespace.class
 org\appwork\utils\os\StandbyDetector$1.class
@@ -769,6 +748,7 @@ org\appwork\utils\InMemoryJarClassLoader.class
 org\appwork\remoteapi\exceptions\BasicRemoteAPIException.class
 org\appwork\remoteapi\docsv2\DocsV2DefinitionBuilder$2.class
 org\appwork\storage\StorableSupportedMappers.class
+org\appwork\utils\net\httpconnection\NativeSSLSocketStreamFactory$2.class
 org\appwork\uio\Out.class
 org\appwork\testframework\tests\TestRunAsHelper$CrossUserOwnerAppDataTask.class
 org\appwork\storage\flexijson\mapper\mod\SetHandler.class
@@ -782,6 +762,7 @@ org\appwork\storage\flexijson\mapper\typemapper\DateMapper$1.class
 org\appwork\utils\crypto\SignatureViolationException.class
 org\appwork\testframework\JREProvider.class
 org\appwork\storage\simplejson\NoNumberException.class
+org\appwork\utils\net\httpserver\HttpConnection$HttpConnectionType.class
 org\appwork\utils\NonInterruptibleRunnableSimple.class
 org\appwork\utils\os\WindowsUtils$AccessPermission.class
 org\appwork\swing\components\tooltips\ToolTipEnabledComponent.class
@@ -826,7 +807,6 @@ org\appwork\utils\swing\dialog\ProxyDialog$5$1.class
 org\appwork\utils\images\ColoredIcon$Graphics2DProxyImpl.class
 org\appwork\utils\JavaVersion$1.class
 org\appwork\testframework\tests\JavaFileLineEndingAWTest$LineEndingDialogSession$3.class
-org\appwork\utils\net\httpserver\tests\DummyCorsTestPathHandler.class
 org\appwork\utils\XML.class
 org\appwork\utils\net\httpserver\HttpServer$2.class
 org\appwork\app\gui\copycutpaste\DeleteAction.class
@@ -842,13 +822,13 @@ org\appwork\utils\net\UploadProgress.class
 org\appwork\utils\StringUtils$1.class
 org\appwork\utils\net\socketconnection\HTTPProxySocketConnection$1.class
 org\appwork\utils\net\httpserver\requests\RealPostRequest.class
-org\appwork\utils\net\httpconnection\tests\TestSocksProxyServer.class
 org\appwork\utils\parse\tests\UrlQueryTest$1.class
 org\appwork\utils\net\CountingPushbackInputStream.class
 org\appwork\utils\os\windows\execute\tests\RunAsHelperIdentityTest$InteractiveOwnerBaseline.class
 org\appwork\utils\Timeout.class
 org\appwork\testframework\tests\JavaFileLineEndingAWTest$LineEndingDialogSession$4.class
 org\appwork\Counter.class
+org\appwork\utils\net\httpconnection\NativeSSLSocketStreamFactory$5.class
 org\appwork\swing\exttable\ExtTableContextMenuController.class
 org\appwork\remoteapi\events\RemoteAPIEventsSender.class
 org\appwork\testframework\tests\SourceParserPostBuildTest.class
@@ -881,7 +861,6 @@ org\appwork\utils\net\httpserver\ExperimentalAutoSSLHttpServer$AutoWrappedSSLHtt
 org\appwork\storage\TypeRef$2.class
 org\appwork\utils\reflection\tests\CompiledTypeTests$22.class
 org\appwork\remoteapi\annotations\IsAPI.class
-org\appwork\utils\net\httpconnection\tests\TestSocksProxyServer$3.class
 org\appwork\storage\flexijson\tests\InterfaceMapperTest.class
 org\appwork\storage\simplejson\mapper\FailedToCreateInstanceMapperException.class
 org\appwork\utils\logging2\sendlogs\_LogsTranslation.class
@@ -957,7 +936,6 @@ org\appwork\utils\reflection\TypeBuilder.class
 org\appwork\swing\trayicon\AbstractTray$4$1.class
 org\appwork\swing\exttable\ExtColumnModel.class
 org\appwork\uio\BasicDialogHandler.class
-org\appwork\utils\net\httpserver\tests\ExperimentalAutoSSLHttpServerTest.class
 org\appwork\io\streams\signature\StreamSignatureCreatingOutputStream.class
 org\appwork\storage\flexijson\FlexiComment.class
 org\appwork\utils\net\StreamValidEOF.class
@@ -972,7 +950,6 @@ org\appwork\utils\net\httpconnection\HTTPProxyHTTPConnectionImpl$2.class
 org\appwork\utils\net\httpserver\RejectLoopbackSocketAddressValidator.class
 org\appwork\utils\os\DesktopSupportLinux$WINDOW_MANAGER.class
 org\appwork\utils\os\windows\execute\tests\RunAsHelperIdentityTest.class
-org\appwork\utils\net\httpserver\tests\JNAWindowsTrustProviderTest$2.class
 org\appwork\testframework\TestTag.class
 org\appwork\storage\tests\JsonDEserializerTests$4.class
 org\appwork\testframework\tests\TestRunInJRETask.class
@@ -999,7 +976,6 @@ org\appwork\storage\simplejson\mapper\DateMapper$1.class
 org\appwork\utils\formatter\HexFormatter.class
 org\appwork\utils\net\httpserver\requests\NotifyRequest.class
 org\appwork\loggingv3\simple\sink\LogIterator.class
-org\appwork\utils\OracleWorkaroundJarHandler.class
 org\appwork\utils\CompareUtils.class
 org\appwork\utils\net\httpserver\requests\MsearchRequest.class
 org\appwork\remoteapi\docsv2\DocsV2DefinitionContentProvider.class
@@ -1112,7 +1088,6 @@ org\appwork\utils\swing\dialog\SearchComboBoxDialog.class
 org\appwork\remoteapi\exceptions\ErrorResponse.class
 org\appwork\storage\flexijson\mapper\FlexiMapperTags.class
 org\appwork\utils\os\windows\execute\tests\RunAsHelperSecurityTestSupport.class
-org\appwork\utils\net\httpconnection\tests\SSLTrustProviderTestBase$TestSSLSocketStreamFactory$1.class
 org\appwork\utils\processes\ProcessBuilderFactory.class
 org\appwork\utils\swing\renderer\RendererCheckBox.class
 org\appwork\swing\components\pathchooser\PathChooser$BrowseAction.class
@@ -1158,7 +1133,6 @@ org\appwork\utils\net\httpconnection\proxy\tests\WindowsProxyUtilsTest$2.class
 org\appwork\utils\logging2\LogSourceProvider$3.class
 org\appwork\utils\singleapp\ResponseAdapter.class
 org\appwork\remoteapi\exceptions\InternalApiException.class
-org\appwork\utils\net\httpserver\tests\ExperimentalAutoSSLHttpServerTest$TestExperimentalAutoSSLHttpServer.class
 org\appwork\moncompare\Condition$RegexOp.class
 org\appwork\utils\swing\dialog\ProxyDialog$9.class
 org\appwork\storage\flexijson\FlexiComment$Type.class
@@ -1167,7 +1141,6 @@ org\appwork\utils\logging2\sendlogs\LogModel$3.class
 org\appwork\storage\flexijson\FlexiJSONParser$NumberParser.class
 org\appwork\utils\net\httpconnection\NativeHTTPConnectionImpl$7.class
 org\appwork\jna\windows\WLANApi.class
-org\appwork\utils\net\httpconnection\tests\CertificateFactory.class
 org\appwork\jna\processes\CTRLSender$ConsoleProcessListLib.class
 org\appwork\txtresource\Warning.class
 org\appwork\storage\config\annotations\DefaultShortArrayValue.class
@@ -1185,7 +1158,6 @@ org\appwork\utils\net\httpserver\requests\AbstractGetRequest.class
 org\appwork\utils\Files$FileSpaceMethodHelper$2.class
 org\appwork\utils\logging2\extmanager\LoggerFactory$1.class
 org\appwork\utils\duration\tests\TimeSpanTests$4.class
-org\appwork\utils\os\tests\WindowsCertUtilsTest$1.class
 org\appwork\utils\IO$5.class
 org\appwork\storage\config\swing\models\ConfigIntSpinnerModel$2.class
 org\appwork\testframework\tests\RunAsStaticMethodTarget.class
@@ -1195,9 +1167,9 @@ org\appwork\storage\simplejson\MinimalMemoryMap$1$1$1.class
 org\appwork\utils\os\windows\execute\InteractiveSessionOwner.class
 org\appwork\utils\os\WindowsCertUtils$CertListEntry.class
 org\appwork\storage\MapperType.class
+org\appwork\utils\zip\ZipUtils.class
 org\appwork\utils\IO$3.class
 org\appwork\storage\flexijson\mapper\mod\IllegalPathException.class
-org\appwork\utils\os\tests\WindowsCertUtilsTest$3.class
 org\appwork\shutdown\ExceptionShutdownRequest.class
 org\appwork\swing\exttable\columns\CellHeightProvider.class
 org\appwork\utils\swing\dialog\Dimensor.class
@@ -1255,7 +1227,6 @@ org\appwork\testframework\AWTest$4.class
 org\appwork\jna\windows\WinHttpAutoProxyOptions.class
 org\appwork\testframework\ClassCollector2$CachedClassReferenceCollector$1.class
 org\appwork\utils\net\httpserver\DefaultSocketAddressValidator.class
-org\appwork\utils\net\httpconnection\tests\CertificateFactory$ClientCertificateResult.class
 org\appwork\storage\flexijson\mapper\FlexiTypeMapperAdapter.class
 org\appwork\utils\swing\EDTHelper.class
 org\appwork\utils\event\DefaultEventSender.class
@@ -1266,7 +1237,6 @@ org\appwork\storage\flexijson\mapper\tests\NullToObjectTest$2.class
 org\appwork\utils\os\DesktopSupportMac.class
 org\appwork\utils\reflection\JavaSyntax.class
 org\appwork\utils\duration\tests\TimeSpanTests$2.class
-org\appwork\utils\net\httpconnection\tests\TestSocksProxyServer$1.class
 org\appwork\testframework\executer\AdminRunner$1$1.class
 org\appwork\loggingv3\NullLoggerFactory.class
 org\appwork\utils\net\httpconnection\HTTPConnectionImpl$4.class
@@ -1299,7 +1269,6 @@ org\appwork\storage\tests\JsonDEserializerTests$TestObjSelfConverter.class
 org\appwork\utils\os\WindowsUtils$SID$4.class
 org\appwork\utils\swing\dimensor\RememberLastDimensor.class
 org\appwork\utils\os\windows\signature\CodeSignature.class
-org\appwork\utils\net\httpserver\tests\HttpServerCorsPathAwareTest.class
 org\appwork\utils\processes\ContinuesFileLineReader.class
 org\appwork\storage\SimpleMapper$InnerMapper$1.class
 org\appwork\testframework\executer\LogToDebugWindowSink$1.class
@@ -1336,7 +1305,6 @@ org\appwork\storage\DocsGenerator.class
 org\appwork\testframework\tests\ScanClassStrings.class
 org\appwork\utils\encoding\RFC2047$Encoding$1.class
 org\appwork\utils\net\websocket\WebSocketEndPoint$1.class
-org\appwork\utils\net\httpserver\tests\HttpServerConnectionTimeoutsTest.class
 org\appwork\storage\SelfJSONSerializer.class
 org\appwork\resources\ThemeContext$Target.class
 org\appwork\utils\net\websocket\ReadWebSocketFrame.class
@@ -1362,7 +1330,6 @@ org\appwork\utils\net\httpserver\HttpServerConnection.class
 org\appwork\sunwrapper\sun\swing\DefaultLookupWrapper.class
 org\appwork\swing\components\tooltips\ToolTipPainter.class
 org\appwork\utils\net\ChunkedOutputStream.class
-org\appwork\utils\net\httpserver\tests\HttpServerTrustRejectionTest.class
 org\appwork\processes\RestartManagerApplicationType.class
 org\appwork\utils\os\windows\execute\tests\RunAsHelperSysEnvRunAsUserJvmTest$RunAsUserJvmEnvReport.class
 org\appwork\utils\os\WindowsUtils$AccessPermission$20.class
@@ -1422,10 +1389,12 @@ org\appwork\io\streams\signature\StreamEndedUnexpectedException.class
 org\appwork\utils\AutoCloseInputStream.class
 org\appwork\storage\tests\JsonDEserializerTests$10.class
 org\appwork\remoteapi\exceptions\DeviceErrorResponse.class
+org\appwork\utils\images\svg\WeisjJSVG$1.class
 org\appwork\utils\net\BasicHTTP\InvalidResponseCode.class
 org\appwork\utils\swing\dialog\InputDialog$2.class
 org\appwork\utils\reflection\tests\CompiledTypeTests.class
 org\appwork\swing\exttable\columns\ExtTextColumn$5.class
+org\appwork\utils\net\httpserver\HttpConnection$1.class
 org\appwork\storage\TypeRef$4.class
 org\appwork\storage\flexijson\tests\FlexiConditionalTypeTest$OptionA.class
 org\appwork\jna\windows\interfaces\Ktmw32Ext.class
@@ -1436,7 +1405,6 @@ org\appwork\utils\processes\command\AbstractLineHandler$2.class
 org\appwork\exceptions\ThrowUncheckedException.class
 org\appwork\processes\windows\jna\Kernel32ForJNANonWMIWindowsProcessHandler.class
 org\appwork\storage\SimpleSerializer$1.class
-org\appwork\utils\os\tests\TestWindowsCertificateCode$ExpectedResult.class
 org\appwork\storage\config\swing\models\ConfigIntSpinnerModel$4.class
 org\appwork\testframework\executer\AdminHelperProcess.class
 org\appwork\utils\swing\dialog\ExtFileChooserDialog$4$2$2.class
@@ -1452,6 +1420,7 @@ org\appwork\loggingv3\LogV3$2.class
 org\appwork\jna\windows\interfaces\Advapi32Ext$TRUSTEE_FORM.class
 org\appwork\testframework\tests\TestRunAsHelper$CrossUserSimpleProbeTask.class
 org\appwork\storage\StorableValidator$InvalidRegularExpressionException.class
+org\appwork\utils\net\httpconnection\NativeSSLSocketStreamFactory.class
 org\appwork\utils\parser\ShellParser$1.class
 org\appwork\swing\trayicon\TrayIconPopup$1.class
 org\appwork\utils\os\Docker.class
@@ -1571,7 +1540,6 @@ org\appwork\utils\swing\dialog\FilePreview$2.class
 org\appwork\storage\config\validators\DefaultPatternValidator.class
 org\appwork\utils\swing\dialog\ExtFileChooserDialog$FileChooserFileSystemView$1.class
 org\appwork\swing\components\ExtJToggleButton$1.class
-org\appwork\utils\net\httpconnection\tests\ProxyConnectionTestBase.class
 org\appwork\utils\os\windows\execute\tests\RunAsHelperIdentityTest$DeleteTestWindowsUserTask.class
 org\appwork\processes\jna\tests\TestApp$1.class
 org\appwork\swing\exttable\ExtTable$7.class
@@ -1592,7 +1560,6 @@ org\appwork\storage\flexijson\mapper\interfacestorage\PropertyHandlerImpl$1.clas
 org\appwork\swing\exttable\columns\ExtTextColumn$1.class
 org\appwork\storage\flexijson\mapper\tests\FlexiMapperTestGenericArrays$4.class
 org\appwork\storage\config\annotations\DefaultEnumValue.class
-org\appwork\utils\net\httpserver\tests\HttpServerCorsBasicTest.class
 org\appwork\timetracker\TrackerRule.class
 org\appwork\remoteapi\events\json\PublisherResponse.class
 org\appwork\utils\swing\dialog\ExceptionDialog$4.class
@@ -1615,8 +1582,6 @@ org\appwork\storage\StorableExample.class
 org\appwork\utils\os\DesktopSupportForWindowsMIB_TCP6ROW2.class
 org\appwork\remoteapi\events\local\LocalEventsAPIEventSender$1.class
 org\appwork\moncompare\Condition$AnyOp.class
-org\appwork\utils\net\httpconnection\tests\HTTPSIntegrationTest$2.class
-org\appwork\utils\net\httpserver\tests\HttpServerTestBase$TestHttpServer.class
 org\appwork\utils\net\usenet\ServerErrorResponseException.class
 org\appwork\testframework\tests\TestRunAsAdminTask$3.class
 org\appwork\utils\processes\ProcessRestarter.class
@@ -1641,7 +1606,6 @@ org\appwork\utils\os\WindowsUtils$SID$29.class
 org\appwork\utils\os\CrossSystem.class
 org\appwork\storage\TypeRef$6.class
 org\appwork\utils\os\windows\execute\tests\RunAsHelperSysEnvRunAsUserJvmTest$ElevatedAdminThenNonAdminTestUserEnvTask.class
-org\appwork\utils\net\httpserver\tests\HttpServerTrustTestClient.class
 org\appwork\utils\net\httpconnection\DNSResolver$1.class
 org\appwork\testframework\IDETestRunner$MyPrintStream.class
 org\appwork\utils\duration\Unit.class
@@ -1659,7 +1623,6 @@ org\appwork\jna\windows\JNAOptions$2.class
 org\appwork\swing\exttable\columns\ExtComponentColumn$1$1.class
 org\appwork\testframework\AWTest.class
 org\appwork\utils\swing\dialog\ExtFileChooserDialog$9.class
-org\appwork\utils\net\httpconnection\tests\ConnectionVariants.class
 org\appwork\utils\os\windows\execute\tests\RunAsHelperNonElevatedTest$ParsedIdentityLine.class
 org\appwork\utils\net\httpconnection\HTTPConnectionUtils$IPVERSION.class
 org\appwork\testframework\executer\AdminExecuter$7.class
@@ -1716,11 +1679,11 @@ org\appwork\screenshot\ScreenShooter$2.class
 org\appwork\io\unixsplit\UnixSplitOutputStream.class
 org\appwork\swing\exttable\ExtTableIcon.class
 org\appwork\storage\flexijson\config\ide\FlexiConfigFromJsonConfigBuilderTest.class
+org\appwork\utils\net\httpclient\Response.class
 org\appwork\testframework\tests\TestRunAsLocalSystem.class
 org\appwork\utils\swing\dialog\ExceptionDialog.class
 org\appwork\processes\jna\tests\TestJNAWindowsProcessHandler$5.class
 org\appwork\swing\components\searchcombo\SearchComboBox$5.class
-org\appwork\utils\net\httpconnection\tests\VerifySSLHostnameTest$1.class
 org\appwork\storage\config\handler\EnumKeyHandler$1.class
 org\appwork\storage\flexijson\FlexiParserException.class
 org\appwork\swing\exttable\ExtOverlayRowHighlighter.class
@@ -1831,7 +1794,6 @@ org\appwork\storage\simplejson\mapper\ColorMapper.class
 org\appwork\testframework\JREProvider$1.class
 org\appwork\jna\windows\interfaces\ByHandleFileInformation$ByReference.class
 org\appwork\swing\trayicon\TrayMouseAdapter$2$1.class
-org\appwork\utils\net\httpconnection\tests\SSLTrustProviderTestBase$TestHTTPServer.class
 org\appwork\swing\exttable\columns\ExtCurrencyColumn.class
 org\appwork\utils\os\windows\execute\tests\RunAsHelperSysCwdTest$ElevatedAdminSessionOwnerWorkingDirTask.class
 org\appwork\utils\logging2\sendlogs\AbstractLogAction$1.class
@@ -1857,7 +1819,6 @@ org\appwork\storage\config\swing\models\ConfigToggleButtonModel.class
 org\appwork\scheduler\DelayedRunnable$1.class
 org\appwork\utils\net\socketconnection\Socks4SocketConnection$CONNECT_ERROR.class
 org\appwork\swing\components\ExtJToggleButton.class
-org\appwork\utils\OracleWorkaroundJarHandler$1.class
 org\appwork\remoteapi\ContentSecurityHeader.class
 org\appwork\storage\flexijson\tests\FlexiConditionalTypeTest.class
 org\appwork\utils\os\windows\execute\tests\RunAsHelperSysCwdDefaultTest$LocalSystemSessionOwnerCwdDefaultTask.class
@@ -1876,7 +1837,6 @@ org\appwork\testframework\executer\AdminExecuter$6.class
 org\appwork\utils\net\httpclient\HttpClient$RequestContextHttpConnectionImpl.class
 org\appwork\utils\logging2\LogSource.class
 org\appwork\swing\components\CheckBoxIcon.class
-org\appwork\utils\net\httpconnection\tests\TestHttpProxyServer$1.class
 org\appwork\testframework\tests\JavaFileLineEndingAWTest$LineEndingDialogSession.class
 org\appwork\utils\net\httpconnection\JavaSSLSocketStreamFactory$5.class
 org\appwork\utils\swing\dialog\AbstractDialog$12.class
@@ -1902,7 +1862,6 @@ org\appwork\utils\tests\ReflectionUtilsTest$TestEnum$1.class
 org\appwork\storage\flexijson\FlexiSerializer.class
 org\appwork\utils\os\WindowsUtils$SID$26.class
 org\appwork\testframework\DependencyJavaSourceFingerprint$JavaFileHashCacheEntry.class
-org\appwork\utils\net\httpserver\tests\HttpServerMethodValidationTest$1.class
 org\appwork\jna\windows\JNAOptions.class
 org\appwork\testframework\executer\AdminHelperProcess$TeePrintStream.class
 org\appwork\testframework\tests\TestRunAsHelper$ElevatedCheckTask.class
@@ -1933,7 +1892,6 @@ org\appwork\utils\images\CanScaleItSelfIcon.class
 org\appwork\utils\swing\Graph.class
 org\appwork\swing\AutoScroller$1.class
 org\appwork\storage\config\handler\KeyHandler$1.class
-org\appwork\utils\net\httpserver\tests\ExperimentalAutoSSLHttpServerTest$1.class
 org\appwork\storage\config\annotations\LabelInterface.class
 org\appwork\remoteapi\annotations\APITag.class
 org\appwork\txtresource\TranslateableDummy.class
@@ -1973,13 +1931,11 @@ org\appwork\utils\swing\dialog\ChooseFromTilesDialog.class
 org\appwork\utils\swing\dialog\OwnerFinder.class
 org\appwork\utils\tests\ZipContentHasherTest.class
 org\appwork\testframework\executer\AdminHelperProcess$1$1$1.class
-org\appwork\utils\os\tests\WindowsCertUtilsTest.class
 org\appwork\storage\StorableValidateTimestampRelative.class
 org\appwork\swing\exttable\columns\ExtTextColumn$3.class
 org\appwork\utils\swing\dialog\locator\RememberAbsoluteDialogLocator.class
 org\appwork\swing\components\ExtTextPane.class
 org\appwork\swing\components\searchcombo\ColorState.class
-org\appwork\utils\net\httpconnection\tests\CertificateFactory$CACertificateResult.class
 org\appwork\storage\StorableValidator$DeprecatedException.class
 org\appwork\swing\components\tooltips\BasicTooltipFactory.class
 org\appwork\utils\net\httpconnection\NativeHTTPConnectionImpl$3.class
@@ -2038,7 +1994,6 @@ org\appwork\utils\os\UnexpectedResponseException.class
 org\appwork\swing\components\circlebar\ide\CircledProgressBarExample$1.class
 org\appwork\utils\os\windows\execute\tests\RunAsHelperSysEnvTest$1.class
 org\appwork\utils\net\httpconnection\SSLSocketStreamFactory18.class
-org\appwork\utils\net\httpserver\tests\HttpServerTestLauncher.class
 org\appwork\remoteapi\RemoteAPIResponse.class
 org\appwork\utils\os\DesktopSupportProvider.class
 org\appwork\utils\os\windows\execute\RunAsProcessLauncher.class
@@ -2102,10 +2057,8 @@ org\appwork\utils\processes\command\ProcessOutputHandler$1.class
 org\appwork\utils\swing\windowflasher\WindowFlasher.class
 org\appwork\swing\exttable\columns\ExtCheckColumn.class
 org\appwork\remoteapi\responsewrapper\DataObject.class
-org\appwork\utils\net\httpserver\tests\HttpClientComparisonTest.class
 org\appwork\testframework\tests\TestRunAsAdminCommand$1.class
 org\appwork\utils\net\httpserver\SSLHttpServer$ClientAuthMode.class
-org\appwork\utils\net\httpserver\tests\HttpServerDrainingTest.class
 org\appwork\storage\config\swing\models\ConfigShortSpinnerModel.class
 org\appwork\utils\locale\AWUTranslation.class
 org\appwork\utils\net\httpconnection\X509TrustManagerBridge.class
@@ -2125,7 +2078,6 @@ org\appwork\utils\swing\dialog\ConfirmDialog$1.class
 org\appwork\utils\os\windows\execute\tests\RunAsHelperSysEnvRunAsUserJvmTest$1.class
 org\appwork\storage\flexijson\mapper\DefaultObjectToJsonContext.class
 org\appwork\swing\exttable\ExtTableModelEvent.class
-org\appwork\utils\net\httpserver\tests\HttpServerPostProcessedSizeLimitsTest.class
 org\appwork\utils\net\httpconnection\IllegalSSLHostnameException.class
 org\appwork\swing\components\RadioBoxIcon$1.class
 org\appwork\remoteapi\ResponseWrapper.class
@@ -2137,6 +2089,7 @@ org\appwork\storage\flexijson\tests\FlexiConditionalTypeTest$Example.class
 org\appwork\utils\zip\ZipIOFile.class
 org\appwork\utils\os\windows\signature\WindowsSignature.class
 org\appwork\storage\StorableValidator$NullException.class
+org\appwork\utils\net\httpconnection\NativeSSLSocketStreamFactory$NativeSSLSocketStreamInterface.class
 org\appwork\utils\processes\command\AsyncInputStreamHandler.class
 org\appwork\utils\net\CharSequenceInputStream.class
 org\appwork\swing\exttable\ExtTable$8$1.class
@@ -2169,12 +2122,10 @@ org\appwork\utils\images\BorderedIcon.class
 org\appwork\utils\swing\TitledSeparator.class
 org\appwork\utils\net\httpconnection\HTTPConnectionImpl$5.class
 org\appwork\shutdown\ShutdownController$ShutdownEventWrapper.class
-org\appwork\utils\net\httpserver\tests\HttpServerTrustRejectionTest$ShouldWork.class
 org\appwork\utils\net\httpclient\TooManyRedirectsException.class
 org\appwork\utils\Files$3.class
 org\appwork\utils\net\BasicHTTP\ReadIOException.class
 org\appwork\utils\processes\ContinuesFileLineReader$1$1.class
-org\appwork\utils\net\httpconnection\tests\ProxyTrustProviderTest.class
 org\appwork\utils\net\httpclient\BadRangeResponse.class
 org\appwork\utils\Files$Handler.class
 org\appwork\utils\net\PublicSuffixList$1.class
@@ -2190,7 +2141,6 @@ org\appwork\processes\windows\jna\NtProcessCommandLine.class
 org\appwork\loggingv3\simple\sink\LogToFileSink$10.class
 org\appwork\utils\extioexceptions\CouldNotRenameDirectory.class
 org\appwork\utils\formatter\ListFormatter.class
-org\appwork\utils\net\httpserver\tests\HttpServerLocalhostBindingTest.class
 org\appwork\utils\singleapp\SingleAppInstance$GoAwayException.class
 org\appwork\utils\os\hardware\RaspberryPi$MANUFACTURER.class
 org\appwork\utils\singleapp\InstanceMessageListener.class
@@ -2237,6 +2187,7 @@ org\appwork\remoteapi\events\EventPublisher.class
 org\appwork\remoteapi\DefaultDocsPageFactory$HTMLStringBuilder.class
 org\appwork\storage\StorableUnique.class
 org\appwork\utils\awfc\AWFCOutputStream$2.class
+org\appwork\utils\images\ProxyIcon.class
 org\appwork\storage\config\annotations\ValidatorFactory.class
 org\appwork\utils\logging2\sendlogs\LogModel$4$1.class
 org\appwork\testframework\AWTest$1.class
@@ -2268,8 +2219,10 @@ org\appwork\utils\net\httpconnection\HTTPConnectionProfilerInterface.class
 org\appwork\experimental\windowsexecuter\ExecuteOptions$1.class
 org\appwork\remoteapi\upload\UploadUnit.class
 org\appwork\utils\net\httpconnection\HTTPProxyUtils$1.class
+org\appwork\utils\net\httpconnection\trust\TrustAllProvider.class
 org\appwork\storage\flexijson\mapper\tests\FlexiVariablesTest$Container.class
 org\appwork\utils\net\httpconnection\proxy\tests\WindowsProxyUtilsTest.class
+org\appwork\utils\net\httpconnection\NativeSSLSocketStreamFactory$4.class
 org\appwork\loggingv3\simple\sink\LogIterator$LatestFirstLogEntryIterator.class
 org\appwork\utils\net\httpserver\requests\CopyRequest.class
 org\appwork\moncompare\Condition$NotEqualsOp.class
@@ -2298,7 +2251,6 @@ org\appwork\utils\Regex.class
 org\appwork\resources\IconRef.class
 org\appwork\swing\components\ExtButton$1.class
 org\appwork\txtresource\TranslationFactory.class
-org\appwork\utils\os\tests\DesktopSupportWindowsTestClient.class
 org\appwork\swing\components\multiprogressbar\MultiProgressModelEvent.class
 org\appwork\uio\HeadlessDialogHandler$2.class
 org\appwork\remoteapi\annotations\ApiRawMethod.class
@@ -2341,7 +2293,6 @@ org\appwork\testframework\tests\ScanHeaderTest$1.class
 org\appwork\storage\tests\JsonDEserializerTests$HiddenInterfaceTestObjSelfSerializer.class
 org\appwork\utils\Files$FileSpaceMethodHelper$3.class
 org\appwork\utils\logging2\sendlogs\LogSenderTranslation.class
-org\appwork\utils\net\httpserver\tests\HttpServerHeaderValidationTest.class
 org\appwork\utils\net\httpconnection\proxy\tests\ProxyPacProvider$ProxyPacHandler.class
 org\appwork\utils\swing\input\JInputTextField.class
 org\appwork\utils\os\windows\WindowsTaskbarPinning.class
@@ -2351,7 +2302,6 @@ org\appwork\swing\exttable\columns\ExtCompoundColumn.class
 org\appwork\storage\flexijson\mapper\FlexiJSonMapper.class
 org\appwork\utils\swing\locator\AbstractLocator.class
 org\appwork\utils\swing\tests\EDTTest.class
-org\appwork\utils\net\httpserver\tests\SSLHttpServerTest$3.class
 org\appwork\utils\os\hardware\Apple.class
 org\appwork\utils\net\usenet\SimpleUseNet.class
 org\appwork\jna\windows\wmi\JNAWMIUtils.class
@@ -2390,7 +2340,6 @@ org\appwork\screenshot\ScreenShooter.class
 org\appwork\storage\flexijson\tests\InterfaceMapperTest$TestInterface2.class
 org\appwork\testframework\IDETestRunner$3.class
 org\appwork\storage\flexijson\tests\ParserTest$5.class
-org\appwork\utils\net\httpserver\tests\ExperimentalAutoSSLHttpServerTest$2.class
 org\appwork\utils\swing\Graph$1$1.class
 org\appwork\utils\Files$AbstractHandler.class
 org\appwork\testframework\JRETaskRunner.class
@@ -2416,7 +2365,6 @@ org\appwork\utils\NonInterruptibleRunnable.class
 org\appwork\utils\os\windows\execute\tests\RunAsHelperSysEnvTest$AdminCapableTestUserToSessionOwnerEnvTask.class
 org\appwork\utils\swing\dialog\DialogInitCallback.class
 org\appwork\storage\config\annotations\AbstractCustomValueGetter.class
-org\appwork\utils\os\tests\TestWindowsFileLocks.class
 org\appwork\moncompare\list\ArrayAccessor$1.class
 org\appwork\storage\flexijson\mapper\FlexiJSonMapper$2.class
 org\appwork\storage\SimpleTypeRef.class
@@ -2448,7 +2396,6 @@ org\appwork\storage\flexijson\FlexiSerializer$1.class
 org\appwork\utils\swing\graph\Limiter.class
 org\appwork\app\gui\BasicGui$1$1.class
 org\appwork\swing\components\pathchooser\PathChooser$2$1.class
-org\appwork\utils\net\httpserver\tests\HttpServerTrustTestServer.class
 org\appwork\utils\swing\MouseOverBackgroundListener.class
 org\appwork\testframework\tests\TestRunAsHelper$ProbeResult.class
 org\appwork\utils\swing\windowmanager\DefaultWindowManager.class
@@ -2472,7 +2419,6 @@ org\appwork\jna\wmi\ExtIWbemClassObject.class
 org\appwork\utils\images\svg\SVGFactory.class
 org\appwork\utils\net\socketconnection\HTTPProxySocketConnection$2.class
 org\appwork\utils\swing\dialog\LoginDialog$1$1.class
-org\appwork\utils\net\httpconnection\tests\TestHttpProxyServer$2.class
 org\appwork\controlling\StateEventsender.class
 org\appwork\storage\tests\BasicMapperTestFlexiJSON$1.class
 org\appwork\utils\os\DesktopSupportForWindowsMIB_TCP6TABLE2.class
@@ -2488,7 +2434,6 @@ org\appwork\swing\components\ExtButton$2.class
 org\appwork\storage\config\handler\EnumKeyHandler.class
 org\appwork\storage\flexijson\FlexiJSonComments.class
 org\appwork\utils\processes\command\ProcessInputStream.class
-org\appwork\utils\net\httpserver\tests\HttpServerAttackScenariosTest.class
 org\appwork\remoteapi\events\json\SubscriptionResponse.class
 org\appwork\utils\net\httpconnection\HTTPConnectionUtils$DispositionHeader.class
 org\appwork\utils\sms\SMS77Gateway.class
@@ -2500,7 +2445,6 @@ org\appwork\loggingv3\LoggerProvider.class
 org\appwork\remoteapi\docsv2\model\DocsV2Definition$FieldDoc.class
 org\appwork\storage\flexijson\mapper\mod\tests\FlexiMergerTest.class
 org\appwork\loggingv3\bridges\JavaLoggerBridge.class
-org\appwork\utils\net\httpserver\tests\HttpServerHeaderValidationTest$1.class
 org\appwork\utils\net\socketconnection\SocksSocketConnection$AUTH.class
 org\appwork\utils\os\StandbyDetector$2.class
 org\appwork\swing\exttable\columns\ExtTextAreaColumn$1.class
@@ -2526,7 +2470,6 @@ org\appwork\utils\swing\dialog\ChooseFromTilesDialog$TileListCellRenderer.class
 org\appwork\storage\config\annotations\DefaultIntArrayValue.class
 org\appwork\utils\swing\windowflasher\WindowFlasher$3.class
 org\appwork\storage\flexijson\FlexiJSonNode.class
-org\appwork\utils\net\httpserver\tests\HttpServerHeaderVerificationTest$1.class
 org\appwork\swing\exttable\columns\ExtComboColumn$4.class
 org\appwork\loggingv3\simple\sink\Sink.class
 org\appwork\moncompare\Condition$ToUpperCaseOp.class
@@ -2567,7 +2510,6 @@ org\appwork\utils\net\httpconnection\HTTPProxy$TYPE$5.class
 org\appwork\utils\zip\tests\TestZipIOWriterArchiveMeta.class
 org\appwork\swing\exttable\columns\ExtComboColumn.class
 org\appwork\swing\trayicon\TrayMouseAdapter$1.class
-org\appwork\utils\net\httpconnection\tests\BasicHTTPTrustProviderTest.class
 org\appwork\utils\net\httpclient\HttpClient$RequestContextSocks4HTTPConnectionImpl.class
 org\appwork\utils\os\WindowsUtils$SID$78.class
 org\appwork\storage\StorableConditionalType3.class
@@ -2577,7 +2519,6 @@ org\appwork\testframework\JREProvider$Bitness.class
 org\appwork\testframework\tests\JavaFileLineEndingAWTest$LineEndingDialogSession$1$2.class
 org\appwork\utils\net\throttledconnection\ThrottledConnection.class
 org\appwork\remoteapi\tests\ContentSecurityHeaderTest.class
-org\appwork\utils\os\tests\TestWindowsUtils.class
 org\appwork\utils\duration\TimeSpan.class
 org\appwork\utils\swing\dialog\FilePreview.class
 org\appwork\storage\flexijson\FlexiJSonValue.class
@@ -2585,7 +2526,6 @@ org\appwork\testframework\tests\JavaFileLineEndingAWTest$LineEndingDialogSession
 org\appwork\testframework\PostBuildRunner$3.class
 org\appwork\utils\net\httpserver\session\LoginAPIInterface.class
 org\appwork\testframework\tests\RunInJRETaskTarget.class
-org\appwork\utils\os\tests\TestWindowsUtils$ElevatedCheckTask.class
 org\appwork\utils\os\windows\execute\tests\RunAsHelperSysEnvRunAsUserJvmTest.class
 org\appwork\swing\components\ExtCheckBox.class
 org\appwork\storage\config\annotations\DefaultLongValue.class
@@ -2596,7 +2536,6 @@ org\appwork\utils\StringBuilderQueue.class
 org\appwork\storage\SimpleSerializer.class
 org\appwork\utils\net\httpserver\SecFetchUser.class
 org\appwork\utils\os\hardware\QNAP.class
-org\appwork\utils\net\httpserver\tests\HttpServerAttackScenariosTest$1.class
 org\appwork\utils\swing\windowmanager\WindowResetListener.class
 org\appwork\utils\net\httpconnection\KeepAliveSocketStream$1.class
 org\appwork\storage\validator\classvalidator\StorableAbstractValidator.class
@@ -2635,6 +2574,7 @@ org\appwork\utils\net\httpconnection\AbstractSocksHTTPConnection.class
 org\appwork\utils\net\httpconnection\HTTPHeaderMap$HTTPHeaderKeySet.class
 org\appwork\utils\os\windows\jna\HandleScanLegacyEntry64.class
 org\appwork\storage\tests\StorableValidatorTest.class
+org\appwork\utils\net\httpconnection\NativeSSLSocketStreamFactory$3.class
 org\appwork\utils\os\windows\execute\tests\RunAsHelperIdentityTest$LocalSystemToSessionOwnerViaRunInOwnerSessionIdentityTask.class
 org\appwork\testframework\ClassPathScanner.class
 org\appwork\controlling\StateEvent.class
@@ -2682,7 +2622,6 @@ org\appwork\utils\os\windows\execute\tests\RunAsHelperIdentityTest$1.class
 org\appwork\testframework\executer\AdminHelperProcess$1.class
 org\appwork\utils\net\httpserver\requests\HttpRequest.class
 org\appwork\utils\duration\Unit$3.class
-org\appwork\utils\net\httpconnection\tests\SSLProtocolVersionTest.class
 org\appwork\utils\images\IconDebugger$PixelInfoListener.class
 org\appwork\storage\simplejson\mapper\test\CharJSONTest$TestObject.class
 org\appwork\sunwrapper\WrapperNotAvailableException.class
@@ -2730,7 +2669,6 @@ org\appwork\testframework\executer\RunSerializedTaskMain.class
 org\appwork\app\gui\BasicGui$3$1.class
 org\appwork\storage\flexijson\FlexiJSONParser$ReferenceParser.class
 org\appwork\utils\net\usenet\SimpleUseNet$COMMAND$3.class
-org\appwork\utils\os\tests\TestWindowsPermissions.class
 org\appwork\utils\swing\locationstore\LocationStorageManager.class
 org\appwork\utils\reflection\tests\ClazzTests$1.class
 org\appwork\uio\UIOConstants$RETURN.class
@@ -2745,7 +2683,6 @@ org\appwork\utils\os\windows\execute\tests\RunAsHelperSysEnvRunAsUserJvmTest$2.c
 org\appwork\swing\exttable\ExtTransferable.class
 org\appwork\utils\tests\ZipContentHasherTest$1.class
 org\appwork\utils\swing\dialog\DialogIcon.class
-org\appwork\utils\net\httpserver\tests\HttpServerSecurityHeadersTest.class
 org\appwork\utils\net\LineParsingOutputStream.class
 org\appwork\moncompare\CompareException.class
 org\appwork\utils\os\WindowsUtils$SID$7.class
@@ -2790,6 +2727,7 @@ org\appwork\moncompare\typehandler\FlexiTypeHandler$FlexiMapAccessor$1$1.class
 org\appwork\utils\os\windows\execute\RunAsWin32ApiTrace.class
 org\appwork\utils\net\httpclient\HttpClient$RequestContext$1.class
 org\appwork\swing\components\tooltips\BasicExtTooltip.class
+org\appwork\utils\net\httpconnection\CompositeTrustResult.class
 org\appwork\storage\config\annotations\DefaultByteValue.class
 org\appwork\storage\flexijson\mapper\tests\FlexiMapperTestOnGenericMapsAndCollections$1.class
 org\appwork\utils\processes\command\AbstractLineHandler$LineParser$1.class
@@ -2830,7 +2768,7 @@ org\appwork\utils\tests\FilesTests$6.class
 org\appwork\testframework\TestCaseEntry.class
 org\appwork\storage\flexijson\tests\FlexiUtilsTest.class
 org\appwork\utils\formatter\CurrencyFormatter.class
-org\appwork\utils\os\tests\TestWindowsCertificateCode$TestTarget.class
+org\appwork\utils\images\svg\WeisjJSVGFactory.class
 org\appwork\utils\os\WindowsUtils$2.class
 org\appwork\swing\exttable\columns\ExtFileBrowser$3.class
 org\appwork\utils\net\httpconnection\trust\ExperimentalMacTrustProvider.class
@@ -2848,7 +2786,6 @@ org\appwork\resources\MultiResolutionImageHelper$1.class
 org\appwork\storage\flexijson\mapper\tests\ValidateFlexiAnnotationsTest$1.class
 org\appwork\utils\images\CroppedIcon$1.class
 org\appwork\moncompare\Condition$1.class
-org\appwork\utils\net\httpserver\tests\ContentSecurityPolicyTest.class
 org\appwork\jna\windows\WinTrust$WINTRUST_FILE_INFO.class
 org\appwork\storage\config\handler\DefaultFactoryInterface.class
 org\appwork\utils\swing\windowmanager\LinuxWindowManager$LinuxWindowListener.class
@@ -2932,7 +2869,6 @@ org\appwork\storage\JsonFactoryInterface.class
 org\appwork\remoteapi\annotations\ApiExceptionDoc.class
 org\appwork\utils\os\hardware\ODROID.class
 org\appwork\remoteapi\docsv2\DocsV2ContentProvider.class
-org\appwork\utils\net\httpconnection\tests\TrustProviderBasicTest.class
 org\appwork\testframework\executer\ProcessOptions$Builder.class
 org\appwork\swing\exttable\ExtTable$14$1.class
 org\appwork\storage\config\annotations\LabelInterface$2.class
@@ -2963,7 +2899,6 @@ org\appwork\utils\net\LineParsingInputStream$1.class
 org\appwork\utils\swing\dialog\AbstractDialog$11.class
 org\appwork\utils\net\socketconnection\SocksSocketConnection$DESTTYPE.class
 org\appwork\utils\os\DesktopSupportJavaDesktop.class
-org\appwork\utils\net\httpserver\tests\HttpServerHeaderVerificationTest.class
 org\appwork\utils\net\httpconnection\RequestMethod$1.class
 org\appwork\console\table\Table.class
 org\appwork\swing\exttable\ExtTableModel$7.class
@@ -2973,7 +2908,6 @@ org\appwork\utils\os\windows\execute\tests\RunAsHelperSysEnvUacElevatedTest$Elev
 org\appwork\utils\IO$SYNC.class
 org\appwork\utils\net\httpclient\BadResponseLengthException.class
 org\appwork\utils\swing\dialog\ProxyDialog.class
-org\appwork\utils\os\tests\DesktopSupportWindowsTest.class
 org\appwork\utils\reflection\tests\CompiledTypeTests$5.class
 org\appwork\utils\images\svg\SVGIO.class
 org\appwork\jna\windows\Ktmw32.class
@@ -2990,7 +2924,6 @@ org\appwork\utils\net\socketconnection\Socks5SocketConnection$AUTH_ERROR.class
 org\appwork\utils\net\httpserver\SSLHttpServer$1.class
 org\appwork\storage\mapper\AbstractJsonMapper$KeyValue.class
 org\appwork\processes\jna\tests\TestJNANonWMIWindowsProcessHandler$2.class
-org\appwork\utils\net\httpserver\tests\SSLHttpServerTest.class
 org\appwork\utils\swing\SwingUtils$1.class
 org\appwork\remoteapi\exceptions\RemoteAPIError.class
 org\appwork\utils\os\windows\execute\jna\Advapi32DuplicateTokenExLib.class
@@ -3006,7 +2939,6 @@ org\appwork\jna\windows\interfaces\Advapi32Ext$MULTIPLE_TRUSTEE_OPERATION.class
 org\appwork\utils\net\httpconnection\trust\ccadb\tests\CCADBPEMTrustProviderTest.class
 org\appwork\utils\net\CapturingInputStream.class
 org\appwork\utils\net\httpconnection\HTTPProxyUtils.class
-org\appwork\utils\net\httpconnection\tests\CertificateFactoryTest$1.class
 org\appwork\utils\os\windows\execute\SessionUserTokens.class
 org\appwork\testframework\tests\TestRunAsLocalSystem$1.class
 org\appwork\utils\os\hardware\HardwareTypeInterface$ID.class
@@ -3015,7 +2947,6 @@ org\appwork\utils\reflection\tests\CompiledTypeTests$25.class
 org\appwork\storage\StorableValidateCondition.class
 org\appwork\utils\os\StandbyDetector$StandbyDetectedEvent.class
 org\appwork\utils\swing\dialog\AbstractTimerThread$1.class
-org\appwork\utils\net\httpserver\tests\JNAWindowsTrustProviderTest.class
 org\appwork\utils\swing\windowmanager\LinuxWindowManager$1.class
 org\appwork\swing\components\ide\SearchComboBoxExample$1$2.class
 org\appwork\utils\net\httpserver\requests\HttpServerInterface.class
@@ -3061,7 +2992,6 @@ org\appwork\utils\awfc\AWFCOutputStream$1.class
 org\appwork\moncompare\Condition$MaxOp.class
 org\appwork\utils\os\WindowsUtils$SID$69.class
 org\appwork\screenshot\ScreensShotHelper.class
-org\appwork\utils\net\httpserver\tests\HttpServerMethodValidationTest.class
 org\appwork\storage\config\MinTimeWeakReference.class
 org\appwork\txtresource\DynamicResourcePath.class
 org\appwork\uio\UIOConstants$BUTTONS.class
@@ -3079,6 +3009,7 @@ org\appwork\utils\swing\windowmanager\LinuxWindowManager$5.class
 org\appwork\utils\net\websocket\WebSocketEndPoint$2.class
 org\appwork\utils\singleapp\SingleAppInstance$6.class
 org\appwork\jna\windows\interfaces\CRYPT_ATTRIBUTES.class
+org\appwork\utils\images\svg\WeisjJSVG.class
 org\appwork\swing\exttable\ExtTable$16.class
 org\appwork\jna\tests\EthernetTest.class
 org\appwork\storage\StorableValidateCondition2.class
@@ -3114,7 +3045,6 @@ org\appwork\swing\components\JScrollPopupMenu.class
 org\appwork\utils\os\windows\execute\tests\RunAsHelperSecurityTestSupport$DeleteTestWindowsUserTask.class
 org\appwork\utils\net\httpconnection\trust\interfaces\OSTrustProviderInterface.class
 org\appwork\loggingv3\simple\sink\LogToFileSink$7.class
-org\appwork\utils\net\httpconnection\tests\HTTPSIntegrationTest$1.class
 org\appwork\utils\processes\command\ProcessOutputHandler$2.class
 org\appwork\testframework\tests\TestRunAsAdminTask$2.class
 org\appwork\storage\flexijson\tests\InterfaceMapperTest$1.class
@@ -3170,7 +3100,6 @@ org\appwork\jna\windows\JNAOptions$1.class
 org\appwork\utils\net\httpconnection\trust\CompositeTrustResult.class
 org\appwork\utils\net\httpserver\AllowAllSocketAddressValidator.class
 org\appwork\jna\windows\interfaces\ByHandleFileInformation.class
-org\appwork\utils\net\httpconnection\tests\SSLTrustProviderTestBase$1.class
 org\appwork\moncompare\helper\GreaterThan.class
 org\appwork\utils\net\httpserver\HttpServerConnection$2.class
 org\appwork\utils\extioexceptions\CouldNotCreateFileExtIOException.class
@@ -3269,14 +3198,12 @@ org\appwork\utils\net\httpserver\ExperimentalAutoSSLHttpServer$SSLEngineStreams.
 org\appwork\swing\exttable\columns\ExtCheckColumn$4.class
 org\appwork\utils\os\WindowsUtils$SID$52.class
 org\appwork\utils\zip\tests\OnClassPathZipJarTests$1.class
-org\appwork\utils\net\httpserver\tests\HttpServerTestBase$1.class
 org\appwork\utils\os\windows\jna\Kernel32VolumePath.class
 org\appwork\utils\os\WindowsUtils$AccessPermission$12.class
 org\appwork\utils\net\httpconnection\TrustValidationFailedException.class
 org\appwork\shutdown\ShutdownVetoException.class
 org\appwork\utils\net\throttledconnection\MeteredThrottledInputStream.class
 org\appwork\utils\net\httpclient\ReadIOException.class
-org\appwork\utils\net\httpserver\tests\HttpServerSocketAddressValidatorTest.class
 org\appwork\txtresource\Name.class
 org\appwork\storage\config\swing\models\KeyHandlerProviderBridge.class
 org\appwork\swing\components\searchcombo\SearchComboBox$Editor$4$1.class
@@ -3320,7 +3247,6 @@ org\appwork\utils\os\LibCDetector.class
 org\appwork\storage\converter\AdapterSelfJSONConverterForDeserialization.class
 org\appwork\swing\components\circlebar\BasicCircleProgressBarUI.class
 org\appwork\remoteapi\upload\Upload.class
-org\appwork\utils\net\httpconnection\tests\HostnameVerificationTest.class
 org\appwork\utils\net\httpconnection\HTTPConnectionUtils$1.class
 org\appwork\utils\speedmeter\SpeedMeterInterface$1.class
 org\appwork\storage\JsonSerializer.class
@@ -3335,7 +3261,6 @@ org\appwork\utils\encoding\RFC2047$Encoding$2.class
 org\appwork\utils\tests\JoinerTest.class
 org\appwork\storage\flexijson\ParsingError.class
 org\appwork\storage\config\MinTimeWeakReference$2.class
-org\appwork\utils\net\httpconnection\tests\CertificateFactory$SANConfig.class
 org\appwork\swing\components\multiprogressbar\MultiProgressModelListener.class
 org\appwork\utils\logging2\LogInterface.class
 org\appwork\utils\swing\dialog\DialogClosedException.class
@@ -3347,7 +3272,6 @@ org\appwork\jna\windows\wmi\tests\WMITests.class
 org\appwork\storage\tests\ConfigInterfaceValidator.class
 org\appwork\utils\swing\dialog\ExtFileChooserDialog$4$2$1.class
 org\appwork\utils\swing\dialog\LoginDialog$1.class
-org\appwork\utils\net\httpconnection\tests\SSLTrustProviderTestBase.class
 org\appwork\utils\net\socketconnection\SocksSocketConnection.class
 org\appwork\utils\net\httpconnection\trust\ide\RootCertificateTrustValidator$ProviderCheck.class
 org\appwork\testframework\executer\AdminExecuter$2.class
@@ -3361,14 +3285,12 @@ org\appwork\processes\jna\tests\TestJNAWindowsProcessHandler$10.class
 org\appwork\storage\config\annotations\SpinnerValidator.class
 org\appwork\utils\os\WindowsUtils$SID$22.class
 org\appwork\utils\tests\FilesTests$8.class
-org\appwork\utils\net\httpconnection\tests\CertificateFactoryTest$TestExperimentalAutoSSLHttpServer.class
 org\appwork\utils\net\httpserver\HttpMethodNotAllowedException.class
 org\appwork\utils\swing\dialog\ChooseFromListDialog$3$1.class
 org\appwork\swing\exttable\columns\ExtCurrencyColumn$1.class
 org\appwork\moncompare\typehandler\DateHandler.class
 org\appwork\swing\components\searchcombo\SearchComboBox$Editor.class
 org\appwork\utils\logging2\ClosableLogInterface.class
-org\appwork\utils\os\tests\TestWindowsCertificateCode.class
 org\appwork\swing\exttable\columns\ExtCheckColumn$2.class
 org\appwork\storage\flexijson\mapper\typemapper\ReadableBytesMapper.class
 org\appwork\utils\reflection\JsonSyntax.class
@@ -3402,11 +3324,9 @@ org\appwork\processes\jna\tests\TestApp.class
 org\appwork\propertystate\PropertyStateIndexCache.class
 org\appwork\storage\TypeRef$3.class
 org\appwork\moncompare\Condition$ConcatOp.class
-org\appwork\utils\net\httpserver\tests\JNAWindowsTrustProviderTest$1.class
 org\appwork\storage\flexijson\FinalKey.class
 org\appwork\storage\flexijson\tests\FlexiConditionalTypeTest$OptionB.class
 org\appwork\swing\components\searchcombo\SearchComboBox.class
-org\appwork\utils\net\httpserver\tests\HttpServerCorsPreflightTest.class
 org\appwork\storage\flexijson\FlexiJSONParser$Token.class
 org\appwork\storage\flexijson\config\ide\FlexiConfigBuilderTest$1.class
 org\appwork\swing\components\ide\SearchComboBoxExample.class
@@ -3540,7 +3460,6 @@ org\appwork\jna\windows\interfaces\CRYPT_ATTRIBUTE.class
 org\appwork\utils\locale\_AWU.class
 org\appwork\utils\swing\locator\Locator.class
 org\appwork\utils\reflection\tests\CompiledTypeTests$18.class
-org\appwork\utils\net\httpconnection\tests\HTTPSIntegrationTest$3.class
 org\appwork\utils\swing\dialog\ProgressDialog$1.class
 org\appwork\utils\os\WindowsCertUtils$TargetKeyStore.class
 org\appwork\utils\Hash.class
@@ -3561,6 +3480,7 @@ org\appwork\utils\os\WindowsUtils$AccessPermission$8.class
 org\appwork\utils\ExtIOException.class
 org\appwork\testframework\tests\ExecuteAsAdminTestMethod.class
 org\appwork\utils\net\HTTPHeader.class
+org\appwork\utils\net\httpserver\HttpConnection$ConnectionHook.class
 org\appwork\utils\io\filechange\J7FileChangeLogObserver$Target.class
 org\appwork\utils\swing\HelpNotifier$1.class
 org\appwork\storage\config\annotations\DefaultFloatArrayValue.class
@@ -3586,5 +3506,4 @@ org\appwork\storage\tests\JsonDEserializerTests$17.class
 org\appwork\utils\os\windows\execute\tests\RunAsHelperSysEnvTest$CreateTestWindowsUserTask.class
 org\appwork\storage\flexijson\FlexiJsonMapperForConfig$1.class
 org\appwork\utils\images\AbstractIconPipe.class
-org\appwork\utils\net\httpconnection\tests\CustomTrustProviderTest.class
 org\appwork\storage\flexijson\stringify\FlexiJSonPrettyStringify.class

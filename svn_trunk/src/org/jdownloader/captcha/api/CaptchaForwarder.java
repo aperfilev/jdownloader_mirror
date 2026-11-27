@@ -68,8 +68,34 @@ public class CaptchaForwarder implements CaptchaForwarderAPIInterface {
                     };
 
                     @Override
-                    protected org.jdownloader.captcha.v2.challenge.recaptcha.v2.RecaptchaV2Challenge createChallenge() {
+                    protected org.jdownloader.captcha.v2.challenge.recaptcha.v2.RecaptchaV2Challenge createChallenge() throws jd.plugins.PluginException {
+                        final RecaptchaV2Challenge original = super.createChallenge();
                         return new RecaptchaV2Challenge(lsiteKey, stoken, null, this.br, this.getSiteDomain()) {
+                            @Override
+                            public String getSiteUrl() {
+                                return original.getSiteUrl();
+                            }
+
+                            @Override
+                            public String getType() {
+                                return original.getType();
+                            }
+
+                            @Override
+                            public boolean isV3() {
+                                return original.isV3();
+                            }
+
+                            @Override
+                            public boolean isEnterprise() {
+                                return original.isEnterprise();
+                            }
+
+                            @Override
+                            public Double getMinScore() {
+                                return original.getMinScore();
+                            }
+
                             @Override
                             public org.jdownloader.DomainInfo getDomainInfo() {
                                 return DomainInfo.getInstance(domain);

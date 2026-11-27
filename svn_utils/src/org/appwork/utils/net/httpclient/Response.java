@@ -34,6 +34,7 @@
 package org.appwork.utils.net.httpclient;
 
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.Charset;
@@ -43,7 +44,6 @@ import org.appwork.utils.IO;
 import org.appwork.utils.StringUtils;
 import org.appwork.utils.net.CountingInputStream;
 import org.appwork.utils.net.httpclient.HttpClient.RequestContext;
-import org.appwork.utils.net.httpclient.HttpClient.ToStringByteArrayOutputStream;
 import org.appwork.utils.net.httpconnection.HTTPConnection;
 
 /**
@@ -53,7 +53,7 @@ import org.appwork.utils.net.httpconnection.HTTPConnection;
  */
 public class Response {
     private HTTPConnection                connection;
-    private ToStringByteArrayOutputStream bytes;
+    private ByteArrayOutputStream         bytes;
     private RequestContext                context;
 
     /**
@@ -65,6 +65,9 @@ public class Response {
             return connection + "\r\n\r\n" + getString(Charset.forName("UTF-8"));
         } catch (IOException e) {
             return connection.toString();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return "<INTERRUPTED>" + connection;
         }
     }
 
@@ -73,7 +76,7 @@ public class Response {
      * @param os
      * @param context
      */
-    public Response(HTTPConnection httpConnection, ToStringByteArrayOutputStream os, RequestContext context) {
+    public Response(HTTPConnection httpConnection, ByteArrayOutputStream os, RequestContext context) {
         this.connection = httpConnection;
         this.bytes = os;
         this.context = context;
@@ -83,8 +86,10 @@ public class Response {
      * @param utf8
      * @return
      * @throws IOException
+     * @throws InterruptedException
+     *             if request execution is interrupted
      */
-    public String getString(Charset charset) throws IOException {
+    public String getString(Charset charset) throws IOException, InterruptedException {
         if (charset == null) {
             String ct = connection.getCharset();
             if (StringUtils.isEmpty(ct)) {
@@ -96,14 +101,16 @@ public class Response {
         if (fromContext != null && bytes.size() == 0) {
             IO.readStream(-1, fromContext.getInputStream(), bytes, true);
         }
-        return bytes.toString(charset);
+        return bytes.toString(charset.name());
     }
 
     /**
      * @return
      * @throws IOException
+     * @throws InterruptedException
+     *             if request execution is interrupted
      */
-    public byte[] getBytes() throws IOException {
+    public byte[] getBytes() throws IOException, InterruptedException {
         CountingInputStream fromContext = context.getInputStream();
         if (fromContext != null && bytes.size() == 0) {
             IO.readStream(-1, fromContext.getInputStream(), bytes, true);
@@ -114,8 +121,10 @@ public class Response {
     /**
      * @return
      * @throws IOException
+     * @throws InterruptedException
+     *             if request execution is interrupted
      */
-    public InputStream getInputStream() throws IOException {
+    public InputStream getInputStream() throws IOException, InterruptedException {
         CountingInputStream fromContext = context.getInputStream();
         if (fromContext != null) {
             return fromContext;

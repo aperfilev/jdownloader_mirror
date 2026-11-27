@@ -411,7 +411,7 @@ public abstract class YetiShareCore extends antiDDoSForHost {
                     throw e;
                 }
                 /* Offline errorhandling */
-                if (!br.getURL().contains("~i") || br.getHttpConnection().getResponseCode() == 404) {
+                if (!br.getURL().contains("~i") || br.getHttpConnection().getResponseCode() == 404 || isOfflineWebsiteInfoPage(br, link)) {
                     throw new PluginException(LinkStatus.ERROR_FILE_NOT_FOUND);
                 }
                 parseAndSetYetiShareVersion(this.br, account);
@@ -1634,6 +1634,10 @@ public abstract class YetiShareCore extends antiDDoSForHost {
 
     private void exception429TooManyConnections() throws PluginException {
         throw new PluginException(LinkStatus.ERROR_HOSTER_TEMPORARILY_UNAVAILABLE, "Server error 429 too many requests", 5 * 60 * 1000l);
+    }
+
+    protected boolean isOfflineWebsiteInfoPage(final Browser br, final DownloadLink link) throws Exception {
+        return false;
     }
 
     /**

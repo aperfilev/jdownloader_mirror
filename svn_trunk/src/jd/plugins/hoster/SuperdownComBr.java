@@ -111,8 +111,7 @@ public class SuperdownComBr extends antiDDoSForHost {
             /* without account its not possible to download the link */
             return false;
         } else {
-            mhm.runCheck(account, downloadLink);
-            return true;
+            return super.canHandle(downloadLink, account);
         }
     }
 
@@ -189,7 +188,9 @@ public class SuperdownComBr extends antiDDoSForHost {
 
     @Override
     public void handleMultiHost(final DownloadLink link, final Account account) throws Exception {
-        mhm.runCheck(account, link);
+        if (!canHandle(link, account)) {
+            throw new PluginException(LinkStatus.ERROR_RETRY, "Host is not available for this account");
+        }
         login(account, false);
         String dllink = checkDirectLink(link, this.getHost() + "directlink");
         if (dllink == null) {

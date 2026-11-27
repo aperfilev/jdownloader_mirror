@@ -64,6 +64,15 @@ public class ORFMediathek extends PluginForHost {
     public static final boolean Q_THUMBNAIL_default                                        = true;
     public static final String  Q_BEST                                                     = "Q_BEST_2";
     public static final boolean Q_BEST_default                                             = true;
+    public static final String  Q_VERYLOW                                                  = "Q_VERYLOW";
+    public static final String  Q_LOW                                                      = "Q_LOW";
+    public static final String  Q_MEDIUM                                                   = "Q_MEDIUM";
+    public static final String  Q_HIGH                                                     = "Q_HIGH";
+    public static final String  Q_VERYHIGH                                                 = "Q_VERYHIGH";
+    public static final String  VIDEO_SEGMENTS                                             = "VIDEO_SEGMENTS";
+    public static final String  VIDEO_GAPLESS                                              = "VIDEO_GAPLESS";
+    public static final String  HTTP_STREAM                                                = "HTTP_STREAM";
+    public static final String  HDS_STREAM                                                 = "HDS_STREAM";
     /** Quality settings are keyed by video height (in pixels). LOW (Q1A) has no known height and is no longer selectable. */
     public static final String  Q_HEIGHT_288                                               = "Q_HEIGHT_288_2026_07";
     public static final boolean Q_HEIGHT_288_default                                       = true;

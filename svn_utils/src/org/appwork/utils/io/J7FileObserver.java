@@ -46,8 +46,6 @@ import java.util.ArrayList;
 import org.appwork.utils.Application;
 import org.appwork.utils.Hash;
 
-import com.sun.nio.file.ExtendedWatchEventModifier;
-
 /**
  * @author $Author: unknown$
  * 
@@ -96,11 +94,13 @@ public abstract class J7FileObserver implements Runnable {
         WatchService watcher;
         keys = new ArrayList<WatchKey>();
         try {
+            /* Resolve the JDK-specific modifier without a compile-time dependency on com.sun.nio.file. */
+            final WatchEvent.Modifier fileTree = WatchEvent.Modifier.class.cast(Class.forName("com.sun.nio.file.ExtendedWatchEventModifier").getField("FILE_TREE").get(null));
             watcher = FileSystems.getDefault().newWatchService();
 
             for (final Path next : FileSystems.getDefault().getRootDirectories()) {
                 try {
-                    keys.add(next.register(watcher, new WatchEvent.Kind[] { java.nio.file.StandardWatchEventKinds.ENTRY_CREATE }, ExtendedWatchEventModifier.FILE_TREE));
+                    keys.add(next.register(watcher, new WatchEvent.Kind[] { java.nio.file.StandardWatchEventKinds.ENTRY_CREATE }, fileTree));
 
                 } catch (final Throwable e) {
 
@@ -166,6 +166,12 @@ public abstract class J7FileObserver implements Runnable {
                 }
 
             }
+        } catch (final ClassNotFoundException e) {
+            org.appwork.loggingv3.LogV3.log(e);
+        } catch (final NoSuchFieldException e) {
+            org.appwork.loggingv3.LogV3.log(e);
+        } catch (final IllegalAccessException e) {
+            org.appwork.loggingv3.LogV3.log(e);
         } catch (final IOException e) {
             org.appwork.loggingv3.LogV3.log(e);
 

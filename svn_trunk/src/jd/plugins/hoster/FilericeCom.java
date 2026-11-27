@@ -21,10 +21,8 @@ import java.util.List;
 import org.jdownloader.plugins.components.XFileSharingProBasic;
 
 import jd.PluginWrapper;
-import jd.http.Browser;
 import jd.plugins.Account;
 import jd.plugins.Account.AccountType;
-import jd.plugins.AccountInfo;
 import jd.plugins.DownloadLink;
 import jd.plugins.HostPlugin;
 
@@ -78,16 +76,9 @@ public class FilericeCom extends XFileSharingProBasic {
     }
 
     @Override
-    protected boolean trustAccountInfoAPI(Browser br, Account account, AccountInfo ai) throws Exception {
-        if (account.getType() == AccountType.FREE) {
-            final Long expire_milliseconds = fetchAccountInfoWebsiteExpireDate(br.cloneBrowser(), account, ai);
-            if (expire_milliseconds != null && expire_milliseconds > 0) {
-                ai.setValidUntil(expire_milliseconds);
-                setAccountLimitsByType(account, AccountType.PREMIUM);
-                return false;
-            }
-        }
-        return true;
+    protected Boolean trustAccountInfoAPI(final Account account) {
+        /* Always compare the API account type with the website's expiry information. */
+        return null;
     }
 
     @Override

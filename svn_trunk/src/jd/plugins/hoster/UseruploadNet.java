@@ -106,8 +106,8 @@ public class UseruploadNet extends XFileSharingProBasic {
     }
 
     @Override
-    public String[] scanInfo(final String[] fileInfo) {
-        super.scanInfo(fileInfo);
+    public String[] scanInfo(final String html, final String[] fileInfo) {
+        super.scanInfo(html, fileInfo);
         if (StringUtils.isEmpty(fileInfo[0])) {
             fileInfo[0] = br.getRegex("class=\"zmdi zmdi-file visible-xs\"></i>([^<>\"]+)<").getMatch(0);
         }

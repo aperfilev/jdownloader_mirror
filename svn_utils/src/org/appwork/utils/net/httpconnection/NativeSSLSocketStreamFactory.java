@@ -42,13 +42,13 @@ import java.net.UnknownHostException;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 import java.security.cert.CertificateException;
-import java.security.cert.X509Certificate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
 
 import javax.net.ssl.HostnameVerifier;
+import javax.net.ssl.KeyManager;
 import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLEngine;
 import javax.net.ssl.SSLException;
 import javax.net.ssl.SSLSession;
 import javax.net.ssl.SSLSocket;
@@ -57,9 +57,10 @@ import javax.net.ssl.TrustManager;
 import javax.net.ssl.X509TrustManager;
 
 import org.appwork.utils.Exceptions;
-import org.appwork.utils.JVMVersion;
 import org.appwork.utils.JavaVersion;
 import org.appwork.utils.StringUtils;
+import org.appwork.utils.net.httpconnection.trust.TrustCallback;
+import org.appwork.utils.net.httpconnection.trust.TrustProviderInterface;
 
 /**
  * @author daniel
@@ -72,13 +73,14 @@ public class NativeSSLSocketStreamFactory implements SSLSocketStreamFactory {
         return INSTANCE;
     }
 
-    public SSLSocketFactory getSSLSocketFactory(final SSLSocketStreamOptions options, final String sniHostName) throws IOException {
+    @Override
+    public SSLSocketFactory getSSLSocketFactory(final SSLSocketStreamOptions options, final String sniHostName, final KeyManager[] keyManagers, final TrustCallback trustCallback) throws IOException {
         final boolean sniEnabled = !StringUtils.isEmpty(sniHostName) && (options == null || options.isSNIEnabled());
-        return getSSLSocketFactory(getSSLContext(options), options, sniEnabled ? sniHostName : null);
+        return getSSLSocketFactory(getSSLContext(options, JavaSSLSocketStreamFactory.generateTrustManagerDelegate(trustCallback), keyManagers), options, sniEnabled ? sniHostName : null);
     }
 
     protected X509TrustManager bridge(final X509TrustManagerBridge trustManagerBridge) throws SSLException {
-        if (JVMVersion.isAtLeast(JavaVersion.JVM_1_8)) {
+        if (JavaVersion.getVersion().isMinimum(JavaVersion.JVM_1_8)) {
             return SSLSocketStreamFactory18.bridge(trustManagerBridge);
         } else {
             return new X509TrustManager() {
@@ -100,36 +102,7 @@ public class NativeSSLSocketStreamFactory implements SSLSocketStreamFactory {
         }
     }
 
-    protected TrustManager[] getTrustCerts(final SSLSocketStreamOptions options) throws SSLException {
-        if (options == null || options.isTrustAll()) {
-            return new TrustManager[] { bridge(new X509TrustManagerBridge() {
-                @Override
-                public X509Certificate[] getAcceptedIssuers() {
-                    /*
-                     * returning null here can cause a NPE in some java versions!
-                     */
-                    return new java.security.cert.X509Certificate[0];
-                }
-
-                @Override
-                public void checkServerTrusted(X509Certificate[] chain, String authType, Socket socket, SSLEngine engine) throws CertificateException {
-                }
-
-                @Override
-                public void checkClientTrusted(X509Certificate[] chain, String authType, Socket socket, SSLEngine engine) throws CertificateException {
-                }
-
-                @Override
-                public X509TrustManager getTrustManager() {
-                    return null;
-                }
-            }) };
-        } else {
-            return null;
-        }
-    }
-
-    protected SSLContext getSSLContext(final SSLSocketStreamOptions options) throws IOException {
+    protected SSLContext getSSLContext(final SSLSocketStreamOptions options, final TrustManager trustBridge, final KeyManager[] keyManagers) throws IOException {
         final List<String> protocols = new ArrayList<String>();
         protocols.add("TLS");
         protocols.add("SSL");
@@ -145,7 +118,7 @@ public class NativeSSLSocketStreamFactory implements SSLSocketStreamFactory {
         }
         if (sslContext != null) {
             try {
-                sslContext.init(null, getTrustCerts(options), null);
+                sslContext.init(keyManagers, new TrustManager[] { trustBridge }, null);
                 return sslContext;
             } catch (KeyManagementException e) {
                 throw new SSLException(e);
@@ -156,7 +129,7 @@ public class NativeSSLSocketStreamFactory implements SSLSocketStreamFactory {
     }
 
     protected SSLSocket modify(SSLSocket sslSocket, final SSLSocketFactory factory, final SSLContext sslContext, final SSLSocketStreamOptions options, final String sniHostName) {
-        if (JVMVersion.isAtLeast(JavaVersion.JVM_1_8) && options != null) {
+        if (JavaVersion.getVersion().isMinimum(JavaVersion.JVM_1_8) && options != null) {
             SSLSocketStreamFactory18.setSNIServerName(options, sslSocket, sniHostName);
         }
         return sslSocket;
@@ -216,14 +189,54 @@ public class NativeSSLSocketStreamFactory implements SSLSocketStreamFactory {
     }
 
     @Override
-    public SSLSocketStreamInterface create(final SocketStreamInterface socketStream, final String host, final int port, final boolean autoClose, final SSLSocketStreamOptions options) throws IOException {
+    @Deprecated
+    public SSLSocketStreamInterface create(final SocketStreamInterface socketStream, final String host, final int port, final boolean autoClose, final SSLSocketStreamOptions options, final TrustProviderInterface trustProvider, final KeyManager[] keyManagers) throws IOException {
+        return create(socketStream, host, port, autoClose, options, new TrustCallback() {
+            @Override
+            public TrustProviderInterface getTrustProvider() {
+                return trustProvider;
+            }
+
+            @Override
+            public KeyManager[] getKeyManager() {
+                return keyManagers;
+            }
+
+            @Override
+            public void onTrustResult(TrustProviderInterface provider, String authType, TrustResult result) {
+                /* The legacy overload has no result callback. */
+            }
+        });
+    }
+
+    @Override
+    public SSLSocketStreamInterface create(final SocketStreamInterface socketStream, final String host, final int port, final boolean autoClose, final SSLSocketStreamOptions options, final TrustCallback trustCallback) throws IOException {
+        final TrustProviderInterface trustProvider = trustCallback.getTrustProvider();
+        final KeyManager[] keyManagers = trustCallback.getKeyManager();
+        final AtomicReference<TrustResult> trustResult = new AtomicReference<TrustResult>();
+        final TrustManager trustBridge = JavaSSLSocketStreamFactory.generateTrustManagerDelegate(new TrustCallback() {
+            @Override
+            public TrustProviderInterface getTrustProvider() {
+                return trustProvider;
+            }
+
+            @Override
+            public KeyManager[] getKeyManager() {
+                return keyManagers;
+            }
+
+            @Override
+            public void onTrustResult(TrustProviderInterface provider, String authType, TrustResult result) {
+                trustResult.set(result);
+                trustCallback.onTrustResult(provider, authType, result);
+            }
+        });
         final boolean sniEnabled = !StringUtils.isEmpty(host) && (options == null || options.isSNIEnabled());
-        final SSLContext sslContext = getSSLContext(options);
+        final SSLContext sslContext = getSSLContext(options, trustBridge, keyManagers);
         final SSLSocketFactory sslFactory = getSSLSocketFactory(sslContext, options, sniEnabled ? host : null);
         final SSLSocket sslSocket = (SSLSocket) sslFactory.createSocket(socketStream.getSocket(), sniEnabled ? host : "", port, autoClose);
-        if (options != null && !options.isTrustAll()) {
-            verifySSLHostname(null, sslSocket.getSession(), host);
-        }
+        sslSocket.startHandshake();
+        trustProvider.verifyHostname(trustResult.get(), sslSocket.getSession(), host, this);
         return new NativeSSLSocketStreamInterface() {
             @Override
             public SSLSocket getSocket() {
@@ -279,6 +292,21 @@ public class NativeSSLSocketStreamFactory implements SSLSocketStreamFactory {
             @Override
             public SSLSession getSSLSession() {
                 return sslSocket.getSession();
+            }
+
+            @Override
+            public TrustResult getTrustResult() {
+                return trustResult.get();
+            }
+
+            @Override
+            public TrustProviderInterface getTrustProvider() {
+                return trustProvider;
+            }
+
+            @Override
+            public KeyManager[] getKeyManager() {
+                return keyManagers;
             }
         };
     }

@@ -38,8 +38,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.Socket;
 
-import org.appwork.utils.net.httpserver.requests.HttpRequest;
-
 /**
  * Base class for SSL-wrapped HTTP connections.
  * 
@@ -49,13 +47,12 @@ import org.appwork.utils.net.httpserver.requests.HttpRequest;
  * </p>
  * 
  * <p>
- * This connection wrapper automatically sets the HTTPS flag on requests to indicate they came over an encrypted connection.
+ * Requests read their HTTPS status from this connection.
  * </p>
  * 
  * @author AppWork
  */
 public class SSLConnectionWrapper extends HttpServerConnection {
-    private final boolean ssl;
     private final Object clientCertificate; // Object to avoid BouncyCastle dependency
     
     /**
@@ -77,16 +74,8 @@ public class SSLConnectionWrapper extends HttpServerConnection {
      *             if the connection cannot be created
      */
     public SSLConnectionWrapper(final AbstractServerBasics server, final boolean ssl, final Socket clientSocket, final InputStream is, final OutputStream os, final Object clientCertificate) throws IOException {
-        super(server, clientSocket, is, os);
-        this.ssl = ssl;
+        super(server, clientSocket, is, os, ssl, null);
         this.clientCertificate = clientCertificate;
-    }
-    
-    @Override
-    protected HttpRequest buildRequest() throws IOException {
-        final HttpRequest ret = super.buildRequest();
-        ret.setHttps(this.ssl);
-        return ret;
     }
     
     /**
@@ -106,6 +95,6 @@ public class SSLConnectionWrapper extends HttpServerConnection {
      * @return true if this is an SSL/TLS connection
      */
     public boolean isSsl() {
-        return this.ssl;
+        return isSSL();
     }
 }

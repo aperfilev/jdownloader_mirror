@@ -81,8 +81,7 @@ public class AccioDebridCom extends PluginForHost {
         if (account == null) {
             return false;
         } else {
-            mhm.runCheck(account, link);
-            return true;
+            return super.canHandle(link, account);
         }
     }
 
@@ -103,7 +102,9 @@ public class AccioDebridCom extends PluginForHost {
 
     @Override
     public void handleMultiHost(final DownloadLink link, final Account account) throws Exception {
-        mhm.runCheck(account, link);
+        if (!canHandle(link, account)) {
+            throw new PluginException(LinkStatus.ERROR_RETRY, "Host is not available for this account");
+        }
         this.login(account, false);
         if (!attemptStoredDownloadurlDownload(link)) {
             final UrlQuery query = new UrlQuery();

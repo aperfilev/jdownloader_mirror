@@ -25,7 +25,6 @@ import jd.http.Browser;
 import jd.parser.Regex;
 import jd.plugins.Account;
 import jd.plugins.Account.AccountType;
-import jd.plugins.AccountInfo;
 import jd.plugins.DownloadLink;
 import jd.plugins.HostPlugin;
 
@@ -125,16 +124,6 @@ public class WyslijNet extends XFileSharingProBasic {
          * During account-check it looks as if the API supports downloads but it does not.
          */
         return false;
-    }
-
-    @Override
-    protected AccountInfo fetchAccountInfoAPI(final Browser br, final Account account) throws Exception {
-        try {
-            return super.fetchAccountInfoAPI(br, account);
-        } finally {
-            /* Small hack since API is returning wrong information about whether or not it is possible to download via API. */
-            account.setProperty(PROPERTY_ACCOUNT_ALLOW_API_DOWNLOAD_ATTEMPT_IN_WEBSITE_MODE, false);
-        }
     }
 
     @Override

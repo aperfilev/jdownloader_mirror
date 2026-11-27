@@ -17,7 +17,6 @@ package jd.plugins.hoster;
 
 import java.io.IOException;
 import java.text.DecimalFormat;
-import java.util.List;
 import java.util.Map;
 
 import org.appwork.storage.TypeRef;
@@ -458,16 +457,21 @@ public class EightTracksCom extends antiDDoSForHost {
         return dllink;
     }
 
-    private String getFinalDirectlink(final String dlink) throws InterruptedException {
+    private String getFinalDirectlink(final String dlink) throws Exception {
         if (dlink != null && dlink.contains("soundcloud.com/")) {
             final Browser br2 = br.cloneBrowser();
             br2.setFollowRedirects(false);
-            try {
-                accessSoundcloudLink(br2, dlink);
-            } catch (final Throwable e) {
+            final String trackID = getSoundcloudTrackID(dlink);
+            if (trackID == null) {
+                throw new PluginException(LinkStatus.ERROR_PLUGIN_DEFECT, "Missing SoundCloud track ID");
             }
-            final List<Object> ressourcelist = restoreFromString(br.toString(), TypeRef.LIST);
-            final String streamlink = jd.plugins.hoster.SoundcloudCom.getDirectlink(this, null, null, br2, (Map<String, Object>) ressourcelist.get(0));
+            br2.getPage(SoundcloudCom.API_BASEv2 + "/tracks/soundcloud:tracks:" + trackID + "?client_id=" + SoundcloudCom.getClientId(br2) + "&app_version=" + SoundcloudCom.getAppVersion(br2) + "&app_locale=en");
+            final Map<String, Object> track = restoreFromString(br2.getRequest().getHtmlCode(), TypeRef.MAP);
+            final SoundcloudCom soundcloud = (SoundcloudCom) getNewPluginForHostInstance("soundcloud.com");
+            final DownloadLink soundcloudLink = new DownloadLink(soundcloud, null, "soundcloud.com", dlink, true);
+            soundcloudLink.setProperty(SoundcloudCom.PROPERTY_track_id, trackID);
+            soundcloudLink.setProperty(SoundcloudCom.PROPERTY_chosen_protocol, "progressive");
+            final String streamlink = soundcloud.getDirectlink(this, soundcloudLink, null, br2, track);
             return streamlink;
         } else {
             return dlink;

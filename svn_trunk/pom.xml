@@ -17,6 +17,89 @@
   </properties>
   <dependencies>
     <dependency>
+      <groupId>net.java.dev.jna</groupId>
+      <artifactId>jna</artifactId>
+      <version>5.13.0</version>
+    </dependency>
+    <dependency>
+      <groupId>net.java.dev.jna</groupId>
+      <artifactId>jna-platform</artifactId>
+      <version>5.13.0</version>
+    </dependency>
+    <dependency>
+      <groupId>com.miglayout</groupId>
+      <artifactId>miglayout-swing</artifactId>
+      <version>5.3</version>
+    </dependency>
+    <dependency>
+      <groupId>com.miglayout</groupId>
+      <artifactId>miglayout-core</artifactId>
+      <version>5.3</version>
+    </dependency>
+    <dependency>
+      <groupId>org.seamless</groupId>
+      <artifactId>seamless-http</artifactId>
+      <version>local</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/ressourcen/libs/UPNP/seamless-http.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>org.freedesktop</groupId>
+      <artifactId>dbus-java</artifactId>
+      <version>local</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/ressourcen/libs/dbus/libdbus-java.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>cx.ath.matthew</groupId>
+      <artifactId>unix</artifactId>
+      <version>local</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/ressourcen/libs/dbus/unix.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>cx.ath.matthew</groupId>
+      <artifactId>hexdump</artifactId>
+      <version>local</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/ressourcen/libs/dbus/hexdump.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>cx.ath.matthew</groupId>
+      <artifactId>debug-disable</artifactId>
+      <version>local</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/ressourcen/libs/dbus/debug-disable.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>jsyntaxpane</groupId>
+      <artifactId>jsyntaxpane</artifactId>
+      <version>local</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/ressourcen/libs/jsyntaxpane.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>org.schwering</groupId>
+      <artifactId>irclib</artifactId>
+      <version>local</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/ressourcen/libs/irclib.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>net.sourceforge.htmlunit</groupId>
+      <artifactId>htmlunit-core-js</artifactId>
+      <version>local</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/ressourcen/libs/htmlunit-core-js.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>com.jhlabs</groupId>
+      <artifactId>filters</artifactId>
+      <version>local</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/ressourcen/libs/Filters.jar</systemPath>
+    </dependency>
+    <dependency>
       <groupId>org.jdownloader</groupId>
       <artifactId>svn-utils</artifactId>
       <version>${project.version}</version>
@@ -30,6 +113,13 @@
       <groupId>org.jdownloader</groupId>
       <artifactId>svn-my-jdownloader-client</artifactId>
       <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.jdownloader.runtime</groupId>
+      <artifactId>jd-utils</artifactId>
+      <version>local</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/dev/libs/JDUtils.jar</systemPath>
     </dependency>
     <dependency>
       <groupId>org.bouncycastle</groupId>
@@ -129,8 +219,26 @@
       <scope>system</scope>
       <systemPath>${project.basedir}/ressourcen/libs/laf/synthetica.jar</systemPath>
     </dependency>
+    <dependency>
+      <groupId>de.javasoft</groupId>
+      <artifactId>synthetica-simple2d</artifactId>
+      <version>local</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/ressourcen/libs/laf/syntheticaSimple2D.jar</systemPath>
+    </dependency>
   </dependencies>
   <build>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+      </resource>
+      <resource>
+        <directory>src</directory>
+        <excludes>
+          <exclude>**/*.java</exclude>
+        </excludes>
+      </resource>
+    </resources>
     <plugins>
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
@@ -162,13 +270,113 @@
           <source>1.8</source>
           <target>1.8</target>
           <encoding>UTF-8</encoding>
-          <failOnError>false</failOnError>
+          <failOnError>true</failOnError>
           <excludes>
+            <!-- Superseded engines/UI; configuration interfaces remain available for migration. -->
+            <exclude>jd/gui/swing/jdgui/views/settings/panels/accountmanager/InfoAction.java</exclude>
+            <exclude>jd/gui/swing/jdgui/views/settings/panels/anticaptcha/AbstractCaptchaSolverConfigPanel.java</exclude>
+            <exclude>jd/gui/swing/jdgui/views/settings/panels/anticaptcha/CaptchaRegexListTextPane.java</exclude>
+            <exclude>jd/gui/swing/jdgui/views/settings/panels/anticaptcha/CESService.java</exclude>
+            <exclude>jd/gui/swing/jdgui/views/settings/panels/anticaptcha/SolverPropertiesDialog.java</exclude>
+            <exclude>jd/plugins/LetitBitAccountBuilderImpl.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/AbstractDialogHandler.java</exclude>
+            <exclude>jd/captcha/CaptchaSolverSettingsMigration.java</exclude>
+            <exclude>jd/plugins/hoster/LoadTo.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/browser/AbstractBrowserSolver.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/challenge/keycaptcha/KeyCaptchaDialogSolver.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/challenge/keycaptcha/jac/KeyCaptchaJACSolver.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/challenge/recaptcha/v1/Recaptcha.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/challenge/recaptcha/v1/RecaptchaV1CaptchaChallenge.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/challenge/recaptcha/v1/RecaptchaV1Handler.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/challenge/sweetcaptcha/AbstractCaptchaHelperSweetCaptcha.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/challenge/sweetcaptcha/CaptchaHelperCrawlerPluginSweetCaptcha.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/challenge/sweetcaptcha/CaptchaHelperHostPluginSweetCaptcha.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/challenge/sweetcaptcha/SweetCaptchaChallenge.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/challenge/areyouahuman/AbstractCaptchaHelperAreYouHuman.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/challenge/areyouahuman/AreYouAHumanChallenge.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/challenge/areyouahuman/CaptchaHelperCrawlerPluginAreYouHuman.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/challenge/areyouahuman/CaptchaHelperHostPluginAreYouHuman.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/challenge/confidentcaptcha/AbstractCaptchaHelperConfidentCaptcha.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/challenge/confidentcaptcha/CaptchaHelperCrawlerPluginConfidentCaptcha.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/challenge/confidentcaptcha/CaptchaHelperHostPluginConfidentCaptcha.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/challenge/confidentcaptcha/ConfidentCaptchaChallenge.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/antiCaptchaCom/AbstractAntiCaptchaComSolver.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/antiCaptchaCom/AntiCaptchaComAccount.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/antiCaptchaCom/AntiCaptchaComConfigPanel.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/antiCaptchaCom/AntiCaptchaComResponse.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/antiCaptchaCom/AntiCaptchaComSolver.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/antiCaptchaCom/AntiCaptchaComSolverService.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/antiCaptchaCom/AntiCaptchaComTooltip.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/antiCaptchaCom/RequestOptions.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/captchasolutions/CaptchaSolutionsAccount.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/captchasolutions/CaptchaSolutionsResponse.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/captchasolutions/CaptchaSolutionsSolver.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/captchasolutions/CaptchaSolutionsSolverService.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/captchasolutions/CaptchaSolutionsTooltip.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/CESChallengeSolver.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/cheapcaptcha/CheapCaptchaAccount.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/cheapcaptcha/CheapCaptchaResponse.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/cheapcaptcha/CheapCaptchaSolver.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/cheapcaptcha/CheapCaptchaSolverService.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/cheapcaptcha/CheapCaptchaTooltip.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/dbc/DBCAccount.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/dbc/DBCGetUserResponse.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/dbc/DBCUploadResponse.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/dbc/DeathByCaptchaResponse.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/dbc/DeathByCaptchaSolver.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/dbc/DeathByCaptchaSolverService.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/dbc/ServicePanelDBCTooltip.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/endcaptcha/EndCaptchaAccount.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/endcaptcha/EndCaptchaResponse.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/endcaptcha/EndCaptchaSolver.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/endcaptcha/EndCaptchaSolverService.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/endcaptcha/EndCaptchaTooltip.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/imagetyperz/ImageTyperzAccount.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/imagetyperz/ImageTyperzCaptchaSolver.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/imagetyperz/ImageTyperzResponse.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/imagetyperz/ImageTyperzSolverService.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/imagetyperz/ServicePanelImageTyperzTooltip.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/solver9kw/AbstractCaptcha9kwSolver.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/solver9kw/Captcha9kwClickResponse.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/solver9kw/Captcha9kwMultiClickResponse.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/solver9kw/Captcha9kwPuzzleResponse.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/solver9kw/Captcha9kwResponse.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/solver9kw/Captcha9KWResponseInterface.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/solver9kw/Captcha9kwSolver.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/solver9kw/Captcha9kwSolverClick.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/solver9kw/Captcha9kwSolverMultiClick.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/solver9kw/Captcha9kwSolverPuzzle.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/solver9kw/NineKWAccount.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/solver9kw/NineKwConfigPanel.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/solver9kw/NineKwSolverService.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/solver9kw/RequestOptions.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/solver9kw/ServicePanel9kwTooltip.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/twocaptcha/AbstractTwoCaptchaSolver.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/twocaptcha/RequestOptions.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/twocaptcha/TwoCaptchaAccount.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/twocaptcha/TwoCaptchaConfigPanel.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/twocaptcha/TwoCaptchaResponse.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/twocaptcha/TwoCaptchaSolver.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/twocaptcha/TwoCaptchaSolverService.java</exclude>
+            <exclude>org/jdownloader/captcha/v2/solver/twocaptcha/TwoCaptchaTooltip.java</exclude>
+            <exclude>org/jdownloader/gui/toolbar/action/CaptchaToogle9KWAction.java</exclude>
+            <exclude>org/jdownloader/gui/toolbar/action/CaptchaToogleAntiCaptchaAction.java</exclude>
+            <exclude>org/jdownloader/gui/toolbar/action/CaptchaToogleBrowserSolverAction.java</exclude>
+            <exclude>org/jdownloader/gui/toolbar/action/CaptchaToogleCheapCaptchaAction.java</exclude>
+            <exclude>org/jdownloader/gui/toolbar/action/CaptchaToogleDBCAction.java</exclude>
+            <exclude>org/jdownloader/gui/toolbar/action/CaptchaToogleDialogAction.java</exclude>
+            <exclude>org/jdownloader/gui/toolbar/action/CaptchaToogleEndCaptchaAction.java</exclude>
+            <exclude>org/jdownloader/gui/toolbar/action/CaptchaToogleImageTyperzAction.java</exclude>
+            <exclude>org/jdownloader/gui/toolbar/action/CaptchaToogleJACAction.java</exclude>
+            <exclude>org/jdownloader/gui/toolbar/action/CaptchaToogleMyJDRemoteAction.java</exclude>
+            <exclude>org/jdownloader/gui/toolbar/action/CaptchaToogleTwoCaptchaAction.java</exclude>
+            <exclude>org/jdownloader/gui/toolbar/ConvertCLRScriptAction.java</exclude>
+            <exclude>org/jdownloader/plugins/components/captchasolver/abstractPluginForCaptchaSolverTwoCaptcha.java</exclude>
             <exclude>**/extensions/**</exclude>
             <exclude>**/plugins/components/antiDDoS*.java</exclude>
             <exclude>**/scripting/**</exclude>
-            <exclude>**/captcha/**</exclude>
-            <exclude>**/*BCSSLSocketStreamFactory*</exclude>
+            <exclude>**/test/**</exclude>
+            <exclude>**/tests/**</exclude>
             <exclude>**/*SimpleFTP*</exclude>
             <exclude>**/Plugin.java</exclude>
             <exclude>**/SecondLevelLaunch.java</exclude>
@@ -179,8 +387,7 @@
             <exclude>**/jd/plugins/hoster/**</exclude>
             <exclude>**/jd/plugins/decrypter/**</exclude>
             <exclude>**/jd/plugins/download/**</exclude>
-            <exclude>**/crosssystem/macos/**</exclude>
-            <exclude>**/gui/laf/**</exclude>
+            <exclude>**/crosssystem/macos/EAWTMacOSApplicationAdapter.java</exclude>
           </excludes>
         </configuration>
       </plugin>

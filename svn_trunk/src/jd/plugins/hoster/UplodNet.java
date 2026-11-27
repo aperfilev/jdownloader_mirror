@@ -39,6 +39,7 @@ import jd.plugins.PluginException;
 
 @HostPlugin(revision = "$Revision: 47798 $", interfaceVersion = 3, names = {}, urls = {})
 public class UplodNet extends XFileSharingProBasic {
+    private static final String PROPERTY_CAPTCHA_REQUIRED = "captcha_required";
     public UplodNet(final PluginWrapper wrapper) {
         super(wrapper);
         // this.enablePremium(super.getPurchasePremiumURL());
@@ -132,7 +133,7 @@ public class UplodNet extends XFileSharingProBasic {
     }
 
     @Override
-    public AvailableStatus requestFileInformationWebsite(final DownloadLink link, final Account account, final boolean downloadsStarted) throws Exception {
+    public AvailableStatus requestFileInformationWebsite(final DownloadLink link, final Account account) throws Exception {
         this.getPage(link.getPluginPatternMatcher());
         if (br.getHttpConnection().getResponseCode() == 404) {
             throw new PluginException(LinkStatus.ERROR_FILE_NOT_FOUND);
@@ -152,8 +153,9 @@ public class UplodNet extends XFileSharingProBasic {
         /* First bring up saved final links */
         String dllink = checkDirectLink(link, account);
         if (StringUtils.isEmpty(dllink)) {
-            this.requestFileInformationWebsite(link, account, true);
-            this.checkErrors(br, correctedBR, link, account, false);
+            this.requestFileInformationWebsite(link, account);
+            link.removeProperty(PROPERTY_CAPTCHA_REQUIRED);
+            this.checkErrors(br, getCorrectBR(br), link, account);
             final Form dl1 = br.getFormByInputFieldKeyValue("op", "step1");
             if (dl1 == null) {
                 throw new PluginException(LinkStatus.ERROR_PLUGIN_DEFECT);
@@ -169,28 +171,28 @@ public class UplodNet extends XFileSharingProBasic {
             }
             final long timeBefore = System.currentTimeMillis();
             // final String code = this.getCaptchaCode(file, link);
-            final String code = this.getCaptchaCodeBase64ImageString(image_b64, link);
+            final String code = this.getCaptchaCode("data:image/jpeg;base64," + image_b64, link);
             dl2.put("captcha", Encoding.urlEncode(code));
             this.waitTime(link, timeBefore);
-            link.setProperty(PROPERTY_captcha_required, true);
+            link.setProperty(PROPERTY_CAPTCHA_REQUIRED, true);
             this.submitForm(dl2);
-            this.checkErrors(br, correctedBR, link, account, true);
-            dllink = this.getDllink(link, account, br, correctedBR);
+            this.checkErrors(br, getCorrectBR(br), link, account);
+            dllink = this.getDllink(link, account, br, getCorrectBR(br));
         }
         handleDownload(link, account, dllink, null);
     }
 
     @Override
-    protected void checkErrors(final Browser br, final String correctedBR, final DownloadLink link, final Account account, final boolean checkAll) throws NumberFormatException, PluginException {
-        super.checkErrors(br, correctedBR, link, account, checkAll);
-        if (checkAll) {
+    protected void checkErrors(final Browser br, final String correctedBR, final DownloadLink link, final Account account) throws NumberFormatException, PluginException {
+        super.checkErrors(br, correctedBR, link, account);
+        if (link != null) {
             if (correctedBR.contains("Invalid captcha")) {
                 logger.warning("Wrong captcha (or wrong password as well)!");
                 /*
                  * TODO: Find a way to avoid using a property for this or add the property in very plugin which overrides handleCaptcha e.g.
                  * subyshare.com. If a dev forgets to set this, it will cause invalid errormessages on wrong captcha!
                  */
-                final boolean websiteDidAskForCaptcha = link.getBooleanProperty(PROPERTY_captcha_required, false);
+                final boolean websiteDidAskForCaptcha = link.getBooleanProperty(PROPERTY_CAPTCHA_REQUIRED, false);
                 if (websiteDidAskForCaptcha) {
                     throw new PluginException(LinkStatus.ERROR_CAPTCHA);
                 } else {

@@ -72,22 +72,37 @@
           <encoding>UTF-8</encoding>
           <excludes>
             <exclude>**/test/**</exclude>
+            <exclude>org/appwork/utils/net/httpconnection/tests/**</exclude>
+            <exclude>org/appwork/utils/net/httpserver/tests/**</exclude>
+            <exclude>org/appwork/utils/os/tests/**</exclude>
             <exclude>**/moncompare/test/**</exclude>
-            <exclude>**/utils/images/svg/WeisjJSVG*.java</exclude>
-            <exclude>**/utils/net/httpclient/Response.java</exclude>
-            <exclude>**/utils/net/httpconnection/CompositeTrustResult.java</exclude>
-            <exclude>**/utils/net/httpconnection/NativeSSLSocketStreamFactory.java</exclude>
-            <exclude>**/utils/net/httpconnection/trust/TrustAllProvider.java</exclude>
-            <exclude>**/utils/images/ProxyIcon.java</exclude>
-            <exclude>**/utils/zip/ZipUtils.java</exclude>
             <exclude>**/jna/tests/TestJNAWIndowqsProcessHandler.java</exclude>
             <exclude>**/jna/processes/JNAWindowsProcessHandler.java</exclude>
             <exclude>**/processes/jna/JNAWindowsProcessHandler.java</exclude>
-            <exclude>**/utils/net/httpserver/HttpConnection.java</exclude>
-            <exclude>**/utils/net/httpserver/SSLConnectionWrapper.java</exclude>
           </excludes>
         </configuration>
       </plugin>
     </plugins>
   </build>
+  <profiles>
+    <profile>
+      <id>modern-jdk</id>
+      <activation>
+        <jdk>[9,)</jdk>
+      </activation>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <configuration>
+              <excludes combine.children="append">
+                <exclude>org/appwork/utils/OracleWorkaroundJarHandler.java</exclude>
+              </excludes>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

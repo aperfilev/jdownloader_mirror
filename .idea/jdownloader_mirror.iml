@@ -2,8 +2,40 @@
 <module type="JAVA_MODULE" version="4">
   <component name="NewModuleRootManager" inherit-compiler-output="true">
     <exclude-output />
-    <content url="file://$MODULE_DIR$" />
+    <content url="file://$PROJECT_DIR$">
+      <sourceFolder url="file://$PROJECT_DIR$/svn_utils/src" isTestSource="false" />
+      <sourceFolder url="file://$PROJECT_DIR$/svn_browser/src" isTestSource="false" />
+      <sourceFolder url="file://$PROJECT_DIR$/svn_MyJDownloaderClient/src" isTestSource="false" />
+      <sourceFolder url="file://$PROJECT_DIR$/svn_trunk/src" isTestSource="false" />
+      <sourceFolder url="file://$PROJECT_DIR$/svn_trunk/themes" isTestSource="false" />
+      <sourceFolder url="file://$PROJECT_DIR$/svn_trunk/translations" isTestSource="false" />
+      <sourceFolder url="file://$PROJECT_DIR$/svn_trunk/ressourcen" type="java-resource" />
+      <excludeFolder url="file://$PROJECT_DIR$/svn_trunk/dev" />
+      <excludeFolder url="file://$PROJECT_DIR$/svn_trunk/target" />
+      <excludeFolder url="file://$PROJECT_DIR$/svn_utils/target" />
+      <excludeFolder url="file://$PROJECT_DIR$/svn_browser/target" />
+      <excludeFolder url="file://$PROJECT_DIR$/svn_MyJDownloaderClient/target" />
+    </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="module-library">
+      <library>
+        <CLASSES>
+          <root url="file://$PROJECT_DIR$/svn_utils/libs" />
+          <root url="file://$PROJECT_DIR$/svn_browser/libs" />
+          <root url="file://$PROJECT_DIR$/svn_trunk/ressourcen/libs" />
+          <root url="file://$PROJECT_DIR$/svn_trunk/ressourcen/libs_ext" />
+          <root url="jar://$PROJECT_DIR$/svn_trunk/dev/Core.jar!/" />
+          <root url="file://$PROJECT_DIR$/svn_trunk/dev/libs" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+        <jarDirectory url="file://$PROJECT_DIR$/svn_utils/libs" recursive="false" />
+        <jarDirectory url="file://$PROJECT_DIR$/svn_browser/libs" recursive="false" />
+        <jarDirectory url="file://$PROJECT_DIR$/svn_trunk/ressourcen/libs" recursive="true" />
+        <jarDirectory url="file://$PROJECT_DIR$/svn_trunk/ressourcen/libs_ext" recursive="true" />
+        <jarDirectory url="file://$PROJECT_DIR$/svn_trunk/dev/libs" recursive="true" />
+      </library>
+    </orderEntry>
   </component>
 </module>

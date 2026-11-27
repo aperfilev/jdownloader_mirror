@@ -236,19 +236,24 @@ public class AnonServices extends PluginForHost {
         final String hash_sha1 = br.getRegex("SHA1:\\s*([a-f0-9]{40})").getMatch(0);
         final String hash_md5 = br.getRegex("MD5:\\s*([a-f0-9]{32})").getMatch(0);
         final String hash_crc32 = br.getRegex("CRC32:\\s*([a-f0-9]{8})").getMatch(0);
+        final List<HashInfo> hashes = new ArrayList<HashInfo>();
+        if (link.getHashInfo() != null) {
+            hashes.add(link.getHashInfo());
+        }
         /* Set hashes for CRC check */
         if (!StringUtils.isEmpty(hash_crc32)) {
-            link.addHashInfo(HashInfo.newInstanceSafe(hash_crc32, HashInfo.TYPE.CRC32));
+            hashes.add(HashInfo.newInstanceSafe(hash_crc32, HashInfo.TYPE.CRC32));
         }
         if (!StringUtils.isEmpty(hash_md5)) {
-            link.addHashInfo(HashInfo.newInstanceSafe(hash_md5, HashInfo.TYPE.MD5));
+            hashes.add(HashInfo.newInstanceSafe(hash_md5, HashInfo.TYPE.MD5));
         }
         if (!StringUtils.isEmpty(hash_sha1)) {
-            link.addHashInfo(HashInfo.newInstanceSafe(hash_sha1, HashInfo.TYPE.SHA1));
+            hashes.add(HashInfo.newInstanceSafe(hash_sha1, HashInfo.TYPE.SHA1));
         }
         if (!StringUtils.isEmpty(hash_sha256)) {
-            link.addHashInfo(HashInfo.newInstanceSafe(hash_sha256, HashInfo.TYPE.SHA256));
+            hashes.add(HashInfo.newInstanceSafe(hash_sha256, HashInfo.TYPE.SHA256));
         }
+        link.setHashInfos(hashes);
         if (link.getHashInfo() == null) {
             logger.warning("Failed to find any file hashes");
         }

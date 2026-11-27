@@ -92,10 +92,16 @@ public class StreamhubTo extends XFileSharingProBasic {
     }
 
     @Override
-    protected String requestFileInformationVideoEmbed(final Browser br, final DownloadLink link, final Account account, final boolean findFilesize) throws Exception {
+    protected void requestFileInformationVideoEmbedXFSOld(final Browser br, final DownloadLink link, final Account account, final boolean findFilesize) throws Exception {
         /* Small hack: Remove referer or we will get response "Video embed restricted for this domain". */
         br.setCurrentURL("");
-        return super.requestFileInformationVideoEmbed(br, link, account, findFilesize);
+        super.requestFileInformationVideoEmbedXFSOld(br, link, account, findFilesize);
+    }
+
+    @Override
+    protected void requestFileInformationVideoEmbedXFSNew(final Browser br, final DownloadLink link, final Account account, final boolean isDownload, final boolean findFilesize) throws Exception {
+        br.setCurrentURL("");
+        super.requestFileInformationVideoEmbedXFSNew(br, link, account, isDownload, findFilesize);
     }
 
     @Override

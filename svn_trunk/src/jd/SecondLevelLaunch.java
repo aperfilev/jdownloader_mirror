@@ -112,7 +112,6 @@ import org.jdownloader.api.myjdownloader.MyJDownloaderController;
 import org.jdownloader.captcha.v2.ChallengeResponseController;
 import org.jdownloader.controlling.packagizer.PackagizerController;
 import org.jdownloader.crosssystem.macos.AWTMacOSApplicationAdapter;
-import org.jdownloader.crosssystem.macos.EAWTMacOSApplicationAdapter;
 import org.jdownloader.crosssystem.macos.MacOSApplicationAdapter;
 import org.jdownloader.extensions.ExtensionController;
 import org.jdownloader.extensions.extraction.ArchiveController;
@@ -294,7 +293,7 @@ public class SecondLevelLaunch {
         // }
         try {
             if (Application.getJavaVersion() < Application.JAVA19) {
-                EAWTMacOSApplicationAdapter.enableMacSpecial();
+                Class.forName("org.jdownloader.crosssystem.macos.EAWTMacOSApplicationAdapter").getMethod("enableMacSpecial", new Class[0]).invoke(null, new Object[0]);
             } else {
                 AWTMacOSApplicationAdapter.enableMacSpecial();
             }

@@ -24,6 +24,7 @@ import org.jdownloader.plugins.components.XFileSharingProBasic;
 
 import jd.PluginWrapper;
 import jd.http.Browser;
+import jd.parser.Regex;
 import jd.plugins.Account;
 import jd.plugins.Account.AccountType;
 import jd.plugins.DownloadLink;
@@ -177,15 +178,15 @@ public class YouWatchOrg extends XFileSharingProBasic {
     // }
 
     @Override
-    public String[] scanInfo(final String[] fileInfo) {
+    public String[] scanInfo(final String html, final String[] fileInfo) {
         /* 2020-06-12: Special: Encrypted filenames */
-        super.scanInfo(fileInfo);
-        String filename = br.getRegex("<h3 id=\"title\">([^<>\"]*?)</h3>").getMatch(0);
+        super.scanInfo(html, fileInfo);
+        String filename = new Regex(html, "<h3 id=\"title\">([^<>\"]*?)</h3>").getMatch(0);
         if (!StringUtils.isEmpty(filename)) {
             // Decode Caesar's shift code
             filename = filename.replaceAll("(</?b>|\\.html)", "");
             filename = filename.trim();
-            if (br.containsHTML("\\$\\(\"\\#title\"\\).text\\(\\s*vrot\\(\\s*\\$\\(\"\\#title\"\\)") && filename != null) {
+            if (new Regex(html, "\\$\\(\"\\#title\"\\).text\\(\\s*vrot\\(\\s*\\$\\(\"\\#title\"\\)").patternFind() && filename != null) {
                 final StringBuilder sb = new StringBuilder();
                 for (int index = 0; index < filename.length(); index++) {
                     final char c = filename.charAt(index);

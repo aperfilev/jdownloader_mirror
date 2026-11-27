@@ -36,7 +36,9 @@ public class MacOSApplicationAdapter {
                     LogV3.log(e);
                 }
             }
-            com.apple.eawt.Application.getApplication().setDockIconImage(icon);
+            final Class<?> applicationClass = Class.forName("com.apple.eawt.Application");
+            final Object application = applicationClass.getMethod("getApplication", new Class[0]).invoke(null, new Object[0]);
+            applicationClass.getMethod("setDockIconImage", Image.class).invoke(application, icon);
         } catch (final Throwable e) {
             LogController.CL().log(e);
         }

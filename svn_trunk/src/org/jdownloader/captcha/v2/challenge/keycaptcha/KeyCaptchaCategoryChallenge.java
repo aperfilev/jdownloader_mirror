@@ -35,14 +35,6 @@ public class KeyCaptchaCategoryChallenge extends Challenge<String> {
         return noAutoSolver;
     }
 
-    @Override
-    public boolean validateResponse(AbstractResponse<String> response) {
-        if (response.getPriority() <= 0) {
-            return false;
-        }
-        return true;
-    }
-
     public static class APIData implements Storable {
         public APIData(/* Storable */) {
         }

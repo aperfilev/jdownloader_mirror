@@ -7,6 +7,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Set;
 
 import javax.swing.Icon;
 import javax.swing.JScrollPane;
@@ -24,6 +25,7 @@ import org.appwork.utils.os.CrossSystem;
 import org.jdownloader.captcha.v2.CaptchaHistoryEntry;
 import org.jdownloader.captcha.v2.CaptchaHistoryManager;
 import org.jdownloader.captcha.v2.CaptchaSolverConfigV3;
+import org.jdownloader.captcha.v2.Challenge.CaptchaRequestType;
 import org.jdownloader.captcha.v2.SolverService;
 import org.jdownloader.gui.IconKey;
 import org.jdownloader.gui.translate._GUI;
@@ -51,7 +53,7 @@ public class CaptchaSolverAccountSettingsPanelBuilder {
             throw new IllegalArgumentException("accessor must not be null");
         }
         this.accessor = accessor;
-        final List<CAPTCHA_TYPE> ctypes = CaptchaType.getProcessableCaptchaTypes();
+        final List<CAPTCHA_TYPE> ctypes = new ArrayList<CAPTCHA_TYPE>(CaptchaType.getProcessableCaptchaTypes());
         this.captchaTypes = ctypes;
         // Determine which columns should be visible by default
         boolean showJDownloaderSupported = false;
@@ -344,10 +346,18 @@ public class CaptchaSolverAccountSettingsPanelBuilder {
                 int download = 0;
                 if (entries != null) {
                     for (final CaptchaHistoryEntry entry : entries) {
-                        if (entry.isLoginCaptcha()) {
-                            login++;
-                        } else {
+                        final CaptchaRequestType requestType = entry.getCaptchaRequestType();
+                        if (requestType == null) {
                             download++;
+                            continue;
+                        }
+                        switch (requestType) {
+                        case HOSTER_LOGIN:
+                            login++;
+                            break;
+                        default:
+                            download++;
+                            break;
                         }
                     }
                 }
@@ -596,7 +606,7 @@ public class CaptchaSolverAccountSettingsPanelBuilder {
             if (!(plg instanceof abstractPluginForCaptchaSolver)) {
                 return false;
             }
-            final List<CAPTCHA_TYPE> supportedTypes = ((abstractPluginForCaptchaSolver) plg).getSupportedCaptchaTypes(account);
+            final Set<CAPTCHA_TYPE> supportedTypes = ((abstractPluginForCaptchaSolver) plg).getSupportedCaptchaTypes(account);
             if (supportedTypes == null) {
                 return false;
             }
@@ -635,7 +645,7 @@ public class CaptchaSolverAccountSettingsPanelBuilder {
 
         @Override
         public boolean isSupported(final CAPTCHA_TYPE ctype) {
-            final List<CAPTCHA_TYPE> supportedTypes = solver.getSupportedCaptchaTypes();
+            final Set<CAPTCHA_TYPE> supportedTypes = solver.getSupportedCaptchaTypes();
             if (supportedTypes != null) {
                 return supportedTypes.contains(ctype);
             }

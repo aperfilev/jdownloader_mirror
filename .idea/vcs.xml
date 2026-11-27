@@ -2,5 +2,10 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../AlgoTrading" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../ArchiveTools" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../DXNA" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../ImageGenNetwork" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../ImageGenNetwork/third_party/diffusers" vcs="Git" />
   </component>
 </project>

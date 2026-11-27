@@ -118,10 +118,10 @@ public class StreamsbNet extends XFileSharingProBasic {
     }
 
     @Override
-    public AvailableStatus requestFileInformationWebsite(final DownloadLink link, final Account account, final boolean isDownload) throws Exception {
+    public AvailableStatus requestFileInformationWebsite(final DownloadLink link, final Account account) throws Exception {
         /* Beware! This is full of nasty workarounds! */
         final String contentURL = this.getContentURL(link);
-        AvailableStatus result = super.requestFileInformationWebsite(link, account, isDownload);
+        AvailableStatus result = super.requestFileInformationWebsite(link, account);
         String specialFilenameResult = null;
         final Boolean isOfficiallyDownloadable = (Boolean) link.getProperty(IS_OFFICIALLY_DOWNLOADABLE);
         if (contentURL.matches("https?://[^/]+/c/[a-z0-9]{12}.*") && Boolean.FALSE.equals(isOfficiallyDownloadable)) {
@@ -130,7 +130,7 @@ public class StreamsbNet extends XFileSharingProBasic {
             final String pluginpatternmatcherOld = link.getPluginPatternMatcher();
             try {
                 link.setPluginPatternMatcher("https://" + this.getHost() + "/d/" + this.getFUIDFromURL(link));
-                result = super.requestFileInformationWebsite(link, account, isDownload);
+                result = super.requestFileInformationWebsite(link, account);
                 specialFilenameResult = br.getRegex("(?i)<h3>\\s*Download ([^<]+)</h3>").getMatch(0); // 2023-01-11
                 if (specialFilenameResult == null) {
                     /* 2023-04-19 */
@@ -168,8 +168,9 @@ public class StreamsbNet extends XFileSharingProBasic {
         return result;
     }
 
-    protected void checkErrors(final Browser br, final String html, final DownloadLink link, final Account account, final boolean checkAll) throws NumberFormatException, PluginException {
-        super.checkErrors(br, html, link, account, checkAll);
+    @Override
+    protected void checkErrors(final Browser br, final String html, final DownloadLink link, final Account account) throws NumberFormatException, PluginException {
+        super.checkErrors(br, html, link, account);
         if (br.containsHTML("(?i)>\\s*File owner disabled downloads")) {
             throw new PluginException(LinkStatus.ERROR_FATAL, "File owner disabled downloads");
         } else if (br.containsHTML("(?i)>\\s*This video is not available for download")) {
@@ -388,7 +389,7 @@ public class StreamsbNet extends XFileSharingProBasic {
         if (download1 != null) {
             this.handleCaptcha(link, brc, download1);
             this.submitForm(brc, download1);
-            this.checkErrors(brc, brc.toString(), link, account, false);
+            this.checkErrors(brc, brc.toString(), link, account);
         }
         /*
          * 2019-10-04: TODO: Unsure whether we should use the general 'getDllink' method here as it contains a lot of RegExes (e.g. for

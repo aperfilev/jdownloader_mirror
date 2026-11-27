@@ -72,6 +72,7 @@ import org.jdownloader.captcha.v2.solver.browser.BrowserSolver;
 import org.jdownloader.captcha.v2.solver.gui.DialogBasicCaptchaSolver;
 import org.jdownloader.captcha.v2.solver.gui.DialogMultiClickCaptchaSolver;
 import org.jdownloader.captcha.v2.solver.jac.JACSolver;
+import org.jdownloader.captcha.v2.solver.lmstudio.LMStudioSolver;
 import org.jdownloader.captcha.v2.solver.service.AbstractSolverService;
 import org.jdownloader.captcha.v2.solverjob.ResponseList;
 import org.jdownloader.captcha.v2.solverjob.SolverJob;
@@ -126,6 +127,7 @@ public class ChallengeResponseController {
             return;
         }
         addSolver(JACSolver.getInstance());
+        addSolver(LMStudioSolver.getInstance());
         /* Legacy paid captcha solver engines were removed; they are now provided as captcha solver plugins. */
         if (!Application.isHeadless()) {
             addSolver(DialogBasicCaptchaSolver.getInstance());

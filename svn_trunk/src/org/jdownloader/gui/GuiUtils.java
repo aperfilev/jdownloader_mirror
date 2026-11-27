@@ -87,9 +87,10 @@ public class GuiUtils {
             lib.FlashWindowEx(flash);
         } else if (CrossSystem.isMac()) {
             try {
-                final com.apple.eawt.Application application = com.apple.eawt.Application.getApplication();
+                final Class<?> applicationClass = Class.forName("com.apple.eawt.Application");
+                final Object application = applicationClass.getMethod("getApplication", new Class[0]).invoke(null, new Object[0]);
                 if (application != null) {
-                    application.requestUserAttention(flashTray);
+                    applicationClass.getMethod("requestUserAttention", boolean.class).invoke(application, flashTray);
                 }
             } catch (Throwable th) {
                 LogV3.log(th);
