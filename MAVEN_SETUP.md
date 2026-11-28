@@ -7,44 +7,40 @@ This workspace contains Maven POMs for the four SVN dumps:
 - `svn_MyJDownloaderClient` – MyJDownloader client
 - `svn_trunk` – JDownloader2 desktop application
 
-## Build
+## Build and package
 
 From the workspace root:
 
 ```bash
-mvn -T 1C clean install
+mvn -B -ntp clean verify
 ```
 
 This compiles all modules in dependency order:
 `svn_utils` → `svn_browser` → `svn_MyJDownloaderClient` → `svn_trunk`.
 
-## Run
+Extract `svn_trunk/target/svn-trunk-1.0-SNAPSHOT-distribution.zip` and start
+`run.sh` or `run.bat` from the extracted directory. The Maven `-all.jar`
+contains the compiled application and Java dependencies, but it is not a
+standalone distribution: the plugin scanner and native integrations require
+the accompanying files in the ZIP. A Java runtime is required.
 
-After a successful build:
-
-```bash
-mvn -pl svn_trunk exec:java -Dexec.mainClass="org.jdownloader.launcher.JDLauncher"
-```
-
-Or run the packaged JAR:
-
-```bash
-java -jar svn_trunk/target/svn-trunk-1.0-SNAPSHOT.jar
-```
+The `Package JDownloader` GitHub Actions workflow builds and uploads the ZIP.
 
 ### Notes
 
-* The original project is Eclipse-based with Java 1.6 sources and many third-party jars under `svn_trunk/ressourcen/libs`.
-  The Maven POMs above set up source roots and inter-module dependencies. For a fully self-contained build you will need to:
-  1. Add the jars from `ressourcen/libs`, `ressourcen/libs_ext`, `ressourcen/libs/laf`, etc. as Maven dependencies or as system-scoped files.
-  2. Copy resource folders `ressourcen`, `translations`, `themes` into `src/main/resources` or configure additional resources.
-  3. The project uses several non-standard source roots (`src-closed`, `translations`, `themes`). `build-helper-maven-plugin` is used for `svn_trunk`.
+* The original project is Eclipse-based and has bundled third-party JARs under
+  `svn_trunk/ressourcen/libs`. Maven uses these files and the repository's
+  non-standard source roots (`src-closed`, `translations`, and `themes`).
 
 * Java 1.8 is now used for source/target compatibility. The code compiles with Java 8; original sources were Java 6 compatible.
 
 * The Eclipse `.classpath` references local projects `/JDBrowser`, `/MyJDownloaderClient`, `/AppWorkUtils`. These are mapped to the Maven modules above.
 
-* This setup provides a starting point for compilation and execution. Further dependency resolution for third-party libraries may be required for a clean build.
+* The ZIP does not contain a Java runtime or user settings. It includes the
+  native tools present in the mirror, but Linux and Windows x64 FFmpeg
+  executables are missing from the repository and must be supplied separately
+  for features that require them. Native integrations can have additional
+  operating-system requirements.
 
 ### Windows desktop source scope
 
@@ -96,7 +92,7 @@ remain included.
 The old reCAPTCHA v1, SweetCaptcha, AreYouAHuman, and ConfidentCaptcha source
 implementations are outside this desktop build scope. The legacy `LoadTo`
 host plugin is explicitly excluded in both compilers because it still calls
-reCAPTCHA v1; Maven already excluded host plugins generally. KeyCaptcha
+reCAPTCHA v1. KeyCaptcha
 challenges and API responses remain included, using the current validation
 and response APIs without obsolete response priorities.
 
@@ -109,17 +105,15 @@ does not provide `com.apple.eawt`. Calls into that adapter are reflective, and
 the Java 9+ macOS AWT integration is unchanged. This desktop setup does not
 include the Java 8-and-older EAWT adapter in its output.
 
-Maven now fails on compilation errors instead of producing success-shaped
+Maven fails on compilation errors instead of producing success-shaped
 partial output. Other existing build exclusions and runtime-resource requirements
-remain; this is not yet a verified complete desktop distribution. Reload Maven
+remain. Reload Maven
 and perform a clean rebuild after changing scope, so old excluded `.class` files
 do not survive in the output. Saved custom toolbar entries for removed legacy
 actions should be replaced with the generic solver actions above.
 
-* `svn_trunk` depends on the local runtime `dev/libs/JDUtils.jar`, which
-  supplies `jd.nutils.SimpleFTP` and its `ENCODING` enum. This JAR must exist
-  before importing or building the Maven project; it is not downloaded from
-  Maven Central. Reload the Maven project in IntelliJ after dependency changes.
+* `jd.nutils.SimpleFTP` is built from the repository source; Maven no longer
+  needs an installed `dev/libs/JDUtils.jar`.
 
 * `svn_trunk` also uses the bundled `ressourcen/libs/Filters.jar` as a
   system-scoped Maven dependency. It supplies the `com.jhlabs.image` filters

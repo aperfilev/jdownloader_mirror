@@ -49,7 +49,26 @@ and settings; that directory must already contain the installed runtime
 libraries. An in-app restart can switch back to the updater-managed JAR, so
 stop it and launch the IntelliJ configuration again when testing source changes.
 
-The current Maven setup is incomplete: its compiler exclusions and suppressed
-errors can leave `target/classes` empty. A run configuration cannot replace a
-successful build; a missing launcher after building must be resolved in the
-Build output, not by running the updater JAR.
+Source distribution
+-------------------
+Build with JDK 8 and Maven from the repository root:
+
+```bash
+mvn -B -ntp clean verify
+```
+
+Extract `svn_trunk/target/svn-trunk-1.0-SNAPSHOT-distribution.zip`, then run
+`run.sh` on Linux/macOS or `run.bat` on Windows. The archive contains the
+source-built application, dependencies, plugins, and runtime resources; Java
+must be installed separately. Keep the extracted directory together: plugins
+and native libraries are loaded from files alongside the JAR. Settings and
+downloads are not copied from an existing installation. The archive is large
+because it includes the native tools available in the repository. Some tools,
+including the Linux and Windows x64 FFmpeg executables, are absent from this
+mirror and must be supplied separately for features that require them.
+
+The **Package JDownloader** GitHub Actions workflow builds the same archive and
+uploads it as an artifact. This is a source build, not an official JDownloader
+release. Some obsolete source components remain excluded; an in-app update or
+restart may switch to updater-managed code, so launch the script again to use
+the source build.

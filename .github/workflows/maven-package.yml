@@ -1,0 +1,29 @@
+name: Package JDownloader
+
+on:
+  workflow_dispatch:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          cache: maven
+      - name: Build distribution
+        run: mvn -B -ntp clean verify
+      - name: Check distribution
+        run: python3 svn_trunk/src/assembly/check_distribution.py svn_trunk/target/svn-trunk-1.0-SNAPSHOT-distribution.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JDownloader-source-distribution
+          path: svn_trunk/target/svn-trunk-1.0-SNAPSHOT-distribution.zip
+          if-no-files-found: error

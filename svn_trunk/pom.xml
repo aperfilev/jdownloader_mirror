@@ -17,6 +17,27 @@
   </properties>
   <dependencies>
     <dependency>
+      <groupId>com.github.weisj</groupId>
+      <artifactId>jsvg</artifactId>
+      <version>1.0.0</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/../svn_utils/libs/jsvg.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>com.kitfox.svg</groupId>
+      <artifactId>svg-salamander</artifactId>
+      <version>1.0</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/../svn_utils/libs/svgSalamander.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>org.brotli</groupId>
+      <artifactId>dec</artifactId>
+      <version>1.0.0</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/../svn_browser/libs/brotli.jar</systemPath>
+    </dependency>
+    <dependency>
       <groupId>net.java.dev.jna</groupId>
       <artifactId>jna</artifactId>
       <version>5.13.0</version>
@@ -113,13 +134,6 @@
       <groupId>org.jdownloader</groupId>
       <artifactId>svn-my-jdownloader-client</artifactId>
       <version>${project.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>org.jdownloader.runtime</groupId>
-      <artifactId>jd-utils</artifactId>
-      <version>local</version>
-      <scope>system</scope>
-      <systemPath>${project.basedir}/dev/libs/JDUtils.jar</systemPath>
     </dependency>
     <dependency>
       <groupId>org.bouncycastle</groupId>
@@ -236,6 +250,7 @@
         <directory>src</directory>
         <excludes>
           <exclude>**/*.java</exclude>
+          <exclude>assembly/**</exclude>
         </excludes>
       </resource>
     </resources>
@@ -372,21 +387,9 @@
             <exclude>org/jdownloader/gui/toolbar/action/CaptchaToogleTwoCaptchaAction.java</exclude>
             <exclude>org/jdownloader/gui/toolbar/ConvertCLRScriptAction.java</exclude>
             <exclude>org/jdownloader/plugins/components/captchasolver/abstractPluginForCaptchaSolverTwoCaptcha.java</exclude>
-            <exclude>**/extensions/**</exclude>
-            <exclude>**/plugins/components/antiDDoS*.java</exclude>
-            <exclude>**/scripting/**</exclude>
+            <exclude>assembly/**</exclude>
             <exclude>**/test/**</exclude>
             <exclude>**/tests/**</exclude>
-            <exclude>**/*SimpleFTP*</exclude>
-            <exclude>**/Plugin.java</exclude>
-            <exclude>**/SecondLevelLaunch.java</exclude>
-            <exclude>**/nutils/**</exclude>
-            <exclude>**/plugins/components/XFileSharingProBasic.java</exclude>
-            <exclude>**/controlling/reconnect/pluginsinc/upnp/cling/StreamClientImpl.java</exclude>
-            <exclude>**/plugins/download/DownloadLinkDownloadable.java</exclude>
-            <exclude>**/jd/plugins/hoster/**</exclude>
-            <exclude>**/jd/plugins/decrypter/**</exclude>
-            <exclude>**/jd/plugins/download/**</exclude>
             <exclude>**/crosssystem/macos/EAWTMacOSApplicationAdapter.java</exclude>
           </excludes>
         </configuration>
@@ -402,6 +405,71 @@
             </manifest>
           </archive>
         </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <version>3.7.1</version>
+        <executions>
+          <execution>
+            <id>unpack-system-dependencies</id>
+            <phase>prepare-package</phase>
+            <goals><goal>unpack-dependencies</goal></goals>
+            <configuration>
+              <includeScope>system</includeScope>
+              <outputDirectory>${project.build.outputDirectory}</outputDirectory>
+              <excludes>META-INF/MANIFEST.MF,META-INF/*.SF,META-INF/*.RSA,META-INF/*.DSA,module-info.class,META-INF/versions/**</excludes>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>3.6.0</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals><goal>shade</goal></goals>
+            <configuration>
+              <createDependencyReducedPom>false</createDependencyReducedPom>
+              <shadedArtifactAttached>true</shadedArtifactAttached>
+              <shadedClassifierName>all</shadedClassifierName>
+              <filters>
+                <filter>
+                  <artifact>*:*</artifact>
+                  <excludes>
+                    <exclude>META-INF/*.SF</exclude>
+                    <exclude>META-INF/*.RSA</exclude>
+                    <exclude>META-INF/*.DSA</exclude>
+                    <exclude>module-info.class</exclude>
+                  </excludes>
+                </filter>
+              </filters>
+              <transformers>
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                  <mainClass>${main.class}</mainClass>
+                </transformer>
+              </transformers>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-assembly-plugin</artifactId>
+        <version>3.7.1</version>
+        <executions>
+          <execution>
+            <id>distribution</id>
+            <phase>package</phase>
+            <goals><goal>single</goal></goals>
+            <configuration>
+              <descriptors><descriptor>src/assembly/distribution.xml</descriptor></descriptors>
+            </configuration>
+          </execution>
+        </executions>
       </plugin>
     </plugins>
   </build>
