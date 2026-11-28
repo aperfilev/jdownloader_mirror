@@ -36,6 +36,7 @@ import org.appwork.utils.logging2.LogInterface;
 import org.appwork.utils.logging2.LogSource;
 import org.appwork.utils.net.httpconnection.HTTPProxy;
 import org.appwork.utils.net.httpconnection.NetworkInterfaceException;
+import org.jdownloader.captcha.v2.solver.lmstudio.LMStudioSolver;
 import org.jdownloader.controlling.download.DownloadControllerListener;
 import org.jdownloader.logging.LogController;
 import org.jdownloader.plugins.SkipReason;
@@ -61,6 +62,7 @@ import jd.http.NoGateWayException;
 import jd.http.ProxySelectorInterface;
 import jd.http.StaticProxySelector;
 import jd.plugins.Account;
+import jd.plugins.CaptchaException;
 import jd.plugins.CaptchaException.CaptchaRefreshException;
 import jd.plugins.DownloadLink;
 import jd.plugins.DownloadLink.AvailableStatus;
@@ -511,6 +513,10 @@ public class SingleDownloadController extends BrowserSettingsThread implements D
             } catch (PluginException pluginException) {
                 if (pluginException.getLinkStatus() == LinkStatus.ERROR_CAPTCHA || pluginException instanceof CaptchaRefreshException) {
                     invalidateLastChallengeResponse(downloadLogger, lastPlugin);
+                    if (!(pluginException instanceof CaptchaException) && lastPlugin != null && LMStudioSolver.getInstance().shouldRetryRejectedChallenge(lastPlugin.getLastestChallengeResponse())) {
+                        downloadLogger.info("Retrying after an LM Studio captcha answer was rejected");
+                        throwable = new PluginException(LinkStatus.ERROR_RETRY, "Retrying with the next captcha solver", pluginException);
+                    }
                 }
             } catch (Throwable unchanged) {
             }

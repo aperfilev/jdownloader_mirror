@@ -28,18 +28,34 @@ public interface LMStudioSolverConfig extends CaptchaSolverConfigV3 {
     void setPort(int port);
 
     @AboutConfig
-    @DescriptionForConfigEntry("ID of a vision-capable model available in LM Studio")
+    @DescriptionForConfigEntry("ID of the second OCR model available in LM Studio")
     @DefaultStringValue("allenai/olmocr-2-7b")
-    @Order(301)
+    @Order(302)
     String getModel();
 
     void setModel(String model);
 
     @AboutConfig
+    @DescriptionForConfigEntry("ID of the first OCR model available in LM Studio")
+    @DefaultStringValue("unlimited-ocr")
+    @Order(301)
+    String getFirstOcrModel();
+
+    void setFirstOcrModel(String model);
+
+    @AboutConfig
+    @DescriptionForConfigEntry("ID of the vision model to use after the OCR models")
+    @DefaultStringValue("google/gemma-3-12b")
+    @Order(303)
+    String getVisionModel();
+
+    void setVisionModel(String model);
+
+    @AboutConfig
     @DescriptionForConfigEntry("Maximum time in seconds to wait for the local LM Studio server")
     @DefaultIntValue(180)
     @SpinnerValidator(min = 1, max = 600, step = 1)
-    @Order(302)
+    @Order(304)
     int getRequestTimeoutSeconds();
 
     void setRequestTimeoutSeconds(int seconds);

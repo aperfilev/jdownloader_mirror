@@ -73,6 +73,7 @@ import org.jdownloader.captcha.v2.challenge.clickcaptcha.ClickedPoint;
 import org.jdownloader.captcha.v2.challenge.multiclickcaptcha.MultiClickCaptchaChallenge;
 import org.jdownloader.captcha.v2.challenge.multiclickcaptcha.MultiClickedPoint;
 import org.jdownloader.captcha.v2.challenge.stringcaptcha.BasicCaptchaChallenge;
+import org.jdownloader.captcha.v2.solver.lmstudio.LMStudioSolver;
 import org.jdownloader.captcha.v2.solverjob.SolverJob;
 import org.jdownloader.controlling.filter.CompiledFiletypeFilter;
 import org.jdownloader.gui.IconKey;
@@ -499,6 +500,10 @@ public abstract class PluginForDecrypt extends Plugin {
                             continue retry;
                         } else if (e instanceof CaptchaException) {
                             throw new DecrypterRetryException(RetryReason.CAPTCHA, ((CaptchaException) e).getSkipRequest().name(), e.getMessage(), e);
+                        } else if (LMStudioSolver.getInstance().shouldRetryRejectedChallenge(getLastestChallengeResponse())) {
+                            logger.info("Retrying after an LM Studio captcha answer was rejected");
+                            controlledThrown = e;
+                            continue retry;
                         } else {
                             throw new DecrypterRetryException(RetryReason.CAPTCHA, null, e.getMessage(), e);
                         }

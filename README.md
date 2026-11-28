@@ -13,24 +13,30 @@ I am neither affiliated with the (awesome) JDownloader project, nor with the [co
 
 LM Studio image CAPTCHA solver
 ------------------------------
-The optional LM Studio solver handles text image CAPTCHAs using a vision model
-running on this computer. Start the LM Studio local server, enable **LM Studio**
-in JDownloader's CAPTCHA solver settings, and place it before the dialog solver
-in the solver order. The default endpoint is `127.0.0.1:1234` and the default
-model is `allenai/olmocr-2-7b`; the port, model, timeout, and delay before the
-next solver are configurable in the solver's settings. The model must be
-available in LM Studio, which may take time to load it.
+The optional LM Studio solver handles text image CAPTCHAs locally. Start the
+LM Studio server and enable **LM Studio** in JDownloader's CAPTCHA solver
+settings. It tries `unlimited-ocr`, `allenai/olmocr-2-7b`, then
+`google/gemma-3-12b`; the model IDs, port (default `1234`), and per-request
+timeout can be changed in the solver's advanced settings. Each model must be
+available to the server, and loading a model can take time.
 
-The solver submits its answer automatically, so recognition errors can cause
-retries. Server errors and unusable responses are reported in the solver log,
-and other enabled solvers can still run. It accepts a single alphanumeric
-answer and does not handle click CAPTCHAs, reCAPTCHA, or other browser
-challenges. The feature is disabled by default.
+On an error or unusable answer it tries the next model, then the manual image
+dialog if available. When both are eligible, LM Studio is placed before the
+dialog; other solvers keep their relative order. A download or crawler CAPTCHA
+answer rejected by the site triggers a new attempt with the next model,
+including one final attempt for manual entry after all three answers are
+rejected. Retries obtain a new CAPTCHA and may be limited by the site or
+JDownloader's retry limits; repeated wrong answers may cause a site to block an
+IP. Rejection progress is kept in memory for up to 30 minutes per download or
+crawler link and CAPTCHA type. Other enabled solvers, silent mode, challenge
+timeouts, and the user's skip choices still apply. Automatic website-rejection
+retries require the plugin to report an explicit CAPTCHA error. Account-check
+retries depend on the plugin.
 
-The checked-in Maven and Eclipse configurations exclude CAPTCHA source
-packages. Include them in your IDE build and run the compiled sources to use
-this solver; launching the updater-managed `svn_trunk/dev/JDownloader.jar`
-does not use changes made here.
+The solver accepts one alphanumeric answer and does not handle click CAPTCHAs,
+reCAPTCHA, or other browser challenges. It is disabled by default. Launch the
+compiled sources to use it: the updater-managed
+`svn_trunk/dev/JDownloader.jar` does not use source changes.
 
 IntelliJ desktop launch
 -----------------------

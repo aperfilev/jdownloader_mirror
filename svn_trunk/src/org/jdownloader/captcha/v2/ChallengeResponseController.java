@@ -476,6 +476,7 @@ public class ChallengeResponseController {
         applyLoginCaptchaPolicy(c, solvers);
         reSortByOverThreadsLimit(c, solvers);
         reSortBySilentMode(c, solvers);
+        orderLMStudioBeforeDialog(solvers);
         final SolverJob<T> job = handleInternal(c, solvers, vetoReasons, true);
         if (vetoReasons.contains(ChallengeVetoReason.SILENT_MODE) && job.getResponse() == null) {
             /*
@@ -524,7 +525,20 @@ public class ChallengeResponseController {
         }
         sortByServiceOrder(solvers);
         reSortByOverThreadsLimit(c, solvers);
+        orderLMStudioBeforeDialog(solvers);
         return solvers;
+    }
+
+    private <T> void orderLMStudioBeforeDialog(final List<ChallengeSolver<T>> solvers) {
+        final int autoIndex = solvers.indexOf(LMStudioSolver.getInstance());
+        if (autoIndex < 0 || Application.isHeadless()) {
+            return;
+        }
+        final int dialogIndex = solvers.indexOf(DialogBasicCaptchaSolver.getInstance());
+        if (dialogIndex >= 0 && autoIndex > dialogIndex) {
+            final ChallengeSolver<T> auto = solvers.remove(autoIndex);
+            solvers.add(dialogIndex, auto);
+        }
     }
 
     /**
@@ -542,7 +556,9 @@ public class ChallengeResponseController {
      *            the test is skipped with the matching reason (e.g. the silent mode)
      */
     public <T> SolverJob<T> handleTest(final Challenge<T> c, final List<ChallengeSolver<T>> solvers, final Set<ChallengeVetoReason> vetoReasons) throws InterruptedException, SkipException {
-        return handleInternal(c, solvers, vetoReasons, false);
+        final List<ChallengeSolver<T>> orderedSolvers = new ArrayList<ChallengeSolver<T>>(solvers);
+        orderLMStudioBeforeDialog(orderedSolvers);
+        return handleInternal(c, orderedSolvers, vetoReasons, false);
     }
 
     /**

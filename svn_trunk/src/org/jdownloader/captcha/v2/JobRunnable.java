@@ -9,6 +9,8 @@ import org.appwork.scheduler.DelayedRunnable;
 import org.appwork.storage.config.handler.IntegerKeyHandler;
 import org.appwork.utils.formatter.TimeFormatter;
 import org.appwork.utils.Time;
+import org.jdownloader.captcha.v2.solver.gui.DialogBasicCaptchaSolver;
+import org.jdownloader.captcha.v2.solver.lmstudio.LMStudioSolver;
 import org.jdownloader.captcha.v2.solverjob.SolverJob;
 import org.jdownloader.captcha.v2.solverjob.SolverJob.SolverOutcome;
 
@@ -92,6 +94,9 @@ public class JobRunnable<T> implements Runnable {
                     final long t = Time.systemIndependentCurrentJVMTimeMillis();
                     job.waitForPreviousSolver(solver, delayMillis);
                     job.getLogger().info(solver + " actually waited " + TimeFormatter.formatMilliSeconds(Time.systemIndependentCurrentJVMTimeMillis() - t, 0) + " for " + previous);
+                }
+                if (solver instanceof DialogBasicCaptchaSolver) {
+                    job.waitFor(solver, 0, LMStudioSolver.getInstance());
                 }
                 switch (ChallengeResponseController.getInstance().reserveCaptchaSlot(solver)) {
                 case RESERVED:
