@@ -49,6 +49,18 @@ and settings; that directory must already contain the installed runtime
 libraries. An in-app restart can switch back to the updater-managed JAR, so
 stop it and launch the IntelliJ configuration again when testing source changes.
 
+For the packaged application instead, select **JDownloader Desktop
+(Packaged)**. It runs Maven `verify` with the `local-package-run` profile,
+extracts the distribution to `.local-jdownloader/JDownloader` at the repository
+root, and launches its source-built JAR. Select JDK 8 for the Maven runner.
+The run stays active until JDownloader exits; a build or launch failure stops
+the configuration. Settings and the download list persist in that ignored
+directory, independently of `svn_trunk/dev`. Packaging overwrites files included
+in the archive but does not remove older files from the runtime directory.
+Stop any running instance using that directory before launching it again.
+This is an incremental build; stale build outputs may require a separate clean
+build. The source-distribution limitations below also apply.
+
 Source distribution
 -------------------
 Build with JDK 8 and Maven from the repository root:
@@ -72,3 +84,84 @@ uploads it as an artifact. This is a source build, not an official JDownloader
 release. Some obsolete source components remain excluded; an in-app update or
 restart may switch to updater-managed code, so launch the script again to use
 the source build.
+
+Local download API
+------------------
+The source-built application starts a loopback-only HTTP server on port `9667`.
+Submit links as a JSON string (separate multiple links with newlines):
+
+```bash
+curl -X POST http://127.0.0.1:9667/downloads -H "X-AppWork: 1" -H "Content-Type: application/json" -d '{"links":"https://example.com/file"}'
+```
+
+For example, in Windows PowerShell, including an optional destination:
+
+```powershell
+$body = @{ links = "https://example.com/file"; downloadFolder = "C:\Downloads" } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:9667/downloads" -Headers @{ "X-AppWork" = "1" } -ContentType "application/json" -Body $body
+```
+
+`links` is required and must be a non-empty string. `downloadFolder`, when
+provided, must be an absolute path on the machine running JDownloader. It
+applies to all links in that submission and overrides LinkGrabber's
+destination rules; submit links separately when they need different folders.
+
+On successful submission, HTTP 200 returns JSON such as
+`{"jobId":"12345","status":"accepted"}`. This means the asynchronous
+LinkGrabber crawl was queued, not that a link was found or downloaded. The job
+ID is distinct from a download ID. Discovered links are automatically confirmed
+into the download list using the normal LinkGrabber processing rules. Offline
+links can remain in LinkGrabber; filters, duplicate handling, CAPTCHA prompts
+and other existing settings still apply. The request does not explicitly start
+downloads, but an already-running downloader or the user's automatic-start/force
+settings can start them. If the normal crawl finds no supported links but has
+unhandled links, API submissions automatically accept the deep-analysis
+fallback instead of showing the confirmation dialog. Other jobs retain their
+usual behavior, and deep analysis does not guarantee a downloadable link.
+
+To list the download list, use `GET /downloads`. The optional `search` query
+parameter performs a case-insensitive substring search across link names,
+package names, hosts, and URLs. `offset` defaults to 0; `limit` defaults to
+100 and may be 1–500. Results are a JSON array with string `id`, `packageId`
+and `jobId` fields, destination, progress, and state. A `null` job ID means
+the download was not tagged with a submission job. Pagination reflects the
+live list, so concurrent changes can shift results.
+
+The following actions use `POST` with an `application/json` body of `{}`:
+
+| Path | Behavior |
+|---|---|
+| `/downloads/{id}/retry` | Queue a resume/retry without resetting files, then start the normal download scheduler. This may also start other eligible downloads. Disabled or finished entries return HTTP 409. |
+| `/downloads/{id}/remove` | Queue removal from the download list; downloaded files are kept. |
+| `/downloads/{id}/verify` | Check a finished file against its available checksum without changing its state. This reads the file synchronously and may take a long time. |
+
+Retry and removal return `{"status":"accepted"}` when queued, not when
+completed. A nonexistent ID returns HTTP 404. Verification returns `match`,
+`mismatch`, `no_checksum`, or `file_missing` in its `status` field. Running or
+unfinished links return HTTP 409; a file that changes while being checked returns
+409 with `changed`. A checksum calculation error returns HTTP 500. The
+verification result is a snapshot, not a guarantee against later file changes.
+
+Advanced Settings exposes `RemoteAPIConfig.localdownloadapienabled` and
+`RemoteAPIConfig.localdownloadapiport` (defaults: enabled, `9667`); changes
+require a restart. Startup errors such as a port conflict are logged. The
+endpoint accepts at most 1 MiB, requires `Content-Length` and uncompressed
+`application/json` for POST requests, requires `X-AppWork: 1` for all requests,
+and rejects browser-origin requests and non-loopback Host
+headers. Invalid input returns HTTP 400, an unsupported content type returns
+415, and an oversized request returns 413. It has no authentication: **any
+local process can submit links**. Do not expose it through a network proxy.
+This endpoint is separate from the deprecated API and is available only in the
+source-built application.
+
+Relocating existing entries and their files is not yet implemented in this
+local API. JDownloader stores destination folders at the package level, and
+its existing move operation can skip active links or leave files in place when
+file moving is disabled. Partial downloads may also have separate `.jdresume`
+metadata. A per-download API move must coordinate these cases without reporting
+success before the files and download entry agree on their destination.
+
+Python command-line examples for submission, listing/searching, retrying,
+removing, and checksum verification are in `examples/local_api`. They use
+Python 3 and the standard library only. See
+[`examples/local_api/README.md`](examples/local_api/README.md) for commands.

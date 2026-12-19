@@ -347,6 +347,14 @@ public class RemoteAPIController {
         } catch (Throwable e) {
             logger.log(e);
         }
+        final RemoteAPIConfig localDownloadConfig = JsonConfig.create(RemoteAPIConfig.class);
+        if (localDownloadConfig.isLocalDownloadApiEnabled()) {
+            try {
+                LocalDownloadApi.start(localDownloadConfig.getLocalDownloadApiPort());
+            } catch (IOException e) {
+                logger.log(e);
+            }
+        }
         register(eventsapi = new EventsAPI() {
             @Override
             public void listen(RemoteAPIRequest request, RemoteAPIResponse response, long subscriptionid) throws APIFileNotFoundException, InternalApiException {

@@ -3389,7 +3389,7 @@ public class LinkCollector extends PackageController<CrawledPackage, CrawledLink
                     } else {
                         autoExtensionLearning = false;
                     }
-                    if (!autoExtensionLearning) {
+                    if (!autoExtensionLearning && !job.isAutoConfirmDeepAnalyse()) {
                         try {
                             final ConfirmDialog dialog = new ConfirmDialog(0, _GUI.T.AddLinksAction_actionPerformed_deep_title(), _GUI.T.AddLinksAction_actionPerformed_deep_msg(), null, _GUI.T.literally_yes(), _GUI.T.literall_no());
                             dialog.show().throwCloseExceptions();

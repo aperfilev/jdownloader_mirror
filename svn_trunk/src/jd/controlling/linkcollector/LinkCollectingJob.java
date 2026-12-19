@@ -89,6 +89,7 @@ public class LinkCollectingJob {
     }
 
     private boolean      deepAnalyse;
+    private boolean      autoConfirmDeepAnalyse;
     private String       crawlerPassword = null;
     private List<String> archivPasswords = null;
 
@@ -118,6 +119,14 @@ public class LinkCollectingJob {
 
     public void setDeepAnalyse(boolean deepAnalyse) {
         this.deepAnalyse = deepAnalyse;
+    }
+
+    public boolean isAutoConfirmDeepAnalyse() {
+        return autoConfirmDeepAnalyse;
+    }
+
+    public void setAutoConfirmDeepAnalyse(boolean autoConfirmDeepAnalyse) {
+        this.autoConfirmDeepAnalyse = autoConfirmDeepAnalyse;
     }
 
     public String getCustomSourceUrl() {

@@ -473,4 +473,34 @@
       </plugin>
     </plugins>
   </build>
+  <profiles>
+    <profile>
+      <id>local-package-run</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-antrun-plugin</artifactId>
+            <version>3.1.0</version>
+            <executions>
+              <execution>
+                <id>run-packaged-distribution</id>
+                <phase>verify</phase>
+                <goals><goal>run</goal></goals>
+                <configuration>
+                  <target>
+                    <property name="local.runtime" location="${project.basedir}/../.local-jdownloader"/>
+                    <unzip src="${project.build.directory}/${project.build.finalName}-distribution.zip" dest="${local.runtime}" overwrite="true"/>
+                    <java jar="${local.runtime}/JDownloader/JDownloader-sources.jar" fork="true" failonerror="true" dir="${local.runtime}/JDownloader">
+                      <jvmarg value="-DROOT=${local.runtime}/JDownloader"/>
+                    </java>
+                  </target>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

@@ -16,6 +16,22 @@ public interface RemoteAPIConfig extends ConfigInterface {
     @DefaultBooleanValue(true)
     @AboutConfig
     @RequiresRestart("A JDownloader Restart is Required")
+    @DescriptionForConfigEntry("Enable the local download submission API. Any local process can submit links. Changes require a restart.")
+    boolean isLocalDownloadApiEnabled();
+
+    void setLocalDownloadApiEnabled(boolean enabled);
+
+    @DefaultIntValue(9667)
+    @AboutConfig
+    @RequiresRestart("A JDownloader Restart is Required")
+    @DescriptionForConfigEntry("Loopback port for the local download submission API. Changes require a restart.")
+    int getLocalDownloadApiPort();
+
+    void setLocalDownloadApiPort(int port);
+
+    @DefaultBooleanValue(true)
+    @AboutConfig
+    @RequiresRestart("A JDownloader Restart is Required")
     @DescriptionForConfigEntry("Enable or disable the ExternInterface API (Cnl2, Flashgot). When enabled, the interface listens on port 9666. SECURITY WARNING: Enabling this interface allows external websites to add download links to JDownloader. Only enable if needed and ensure proper authorization is configured via ExternInterfaceAuth. If disabled, external browser extensions cannot communicate with JDownloader.")
     boolean isExternInterfaceEnabled();
 

@@ -1,6 +1,7 @@
 # SVN
 .svn/
 svn_trunk/dev/
+.local-jdownloader/
 
 # Maven
 target/

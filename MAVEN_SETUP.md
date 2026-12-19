@@ -26,6 +26,17 @@ the accompanying files in the ZIP. A Java runtime is required.
 
 The `Package JDownloader` GitHub Actions workflow builds and uploads the ZIP.
 
+For a local packaged launch, import the root POM in IntelliJ and run
+**JDownloader Desktop (Packaged)** with a JDK 8 Maven runner. The configuration
+uses `verify -Plocal-package-run` to build the ZIP, extract it to
+`.local-jdownloader/JDownloader`, and launch the bundled source-built JAR.
+The runtime directory is separate from Maven's `target` directories, so
+settings and the download list survive clean builds. Archive files are
+overwritten on each launch, but files no longer present in the archive are not
+removed. In-app updates or restarts may switch to updater-managed code.
+Stop the existing instance before launching it again. The build is incremental;
+stale build outputs may require a separate clean build.
+
 ### Notes
 
 * The original project is Eclipse-based and has bundled third-party JARs under
