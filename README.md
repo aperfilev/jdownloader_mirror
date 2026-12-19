@@ -165,3 +165,5 @@ Python command-line examples for submission, listing/searching, retrying,
 removing, and checksum verification are in `examples/local_api`. They use
 Python 3 and the standard library only. See
 [`examples/local_api/README.md`](examples/local_api/README.md) for commands.
+For endpoint details, examples, field definitions, and response statuses, see
+[`.docs/local_download_api.md`](.docs/local_download_api.md).
