@@ -23,6 +23,7 @@ import org.appwork.storage.JSonStorage;
 import org.appwork.storage.TypeRef;
 import org.appwork.utils.net.HTTPHeader;
 import org.appwork.utils.net.httpconnection.RequestMethod;
+import org.appwork.utils.net.httpserver.AllowAllSocketAddressValidator;
 import org.appwork.utils.net.httpserver.HttpServer;
 import org.appwork.utils.net.httpserver.handler.HttpRequestHandler;
 import org.appwork.utils.net.httpserver.requests.AbstractGetRequest;
@@ -67,13 +68,18 @@ public class LocalDownloadApi implements HttpRequestHandler {
         return job;
     }
 
-    public static void start(int port) throws IOException {
+    public static void configureServer(HttpServer server, boolean localhostOnly) {
+        server.setLocalhostOnly(localhostOnly);
+        server.setSocketAddressValidator(new AllowAllSocketAddressValidator());
+        server.setAllowedMethods(RequestMethod.GET, RequestMethod.POST);
+    }
+
+    public static void start(int port, boolean localhostOnly) throws IOException {
         if (port < 1 || port > 65535) {
             throw new IOException("Invalid local download API port: " + port);
         }
         final HttpServer server = new HttpServer(port);
-        server.setLocalhostOnly(true);
-        server.setAllowedMethods(RequestMethod.GET, RequestMethod.POST);
+        configureServer(server, localhostOnly);
         server.registerRequestHandler(new LocalDownloadApi(server, new Submitter() {
             @Override
             public long submit(String links, String downloadFolder) {
@@ -97,7 +103,7 @@ public class LocalDownloadApi implements HttpRequestHandler {
             return false;
         }
         if (!isAllowed(request)) {
-            return reply(response, ResponseCode.ERROR_FORBIDDEN, "{\"error\":\"Local non-browser requests only\"}");
+            return reply(response, ResponseCode.ERROR_FORBIDDEN, "{\"error\":\"Non-browser requests only; check Host\"}");
         }
         try {
             final String offsetValue = request.getParameterbyKey("offset");
@@ -123,7 +129,7 @@ public class LocalDownloadApi implements HttpRequestHandler {
             return false;
         }
         if (!isAllowed(request)) {
-            return reply(response, ResponseCode.ERROR_FORBIDDEN, "{\"error\":\"Local non-browser requests only\"}");
+            return reply(response, ResponseCode.ERROR_FORBIDDEN, "{\"error\":\"Non-browser requests only; check Host\"}");
         }
         final String contentType = request.getRequestHeaders().getValue("Content-Type");
         if (contentType == null || !contentType.matches("(?i)^application/json\\s*(;\\s*charset\\s*=\\s*utf-8\\s*)?$") || request.getRequestHeaders().getValue("Content-Encoding") != null || request.getRequestHeaders().getValue("Transfer-Encoding") != null) {
@@ -213,7 +219,7 @@ public class LocalDownloadApi implements HttpRequestHandler {
     private boolean isAllowed(HttpRequest request) {
         final String host = request.getRequestHeaders().getValue("Host");
         final String port = ":" + server.getActualPort();
-        return host != null && (host.equalsIgnoreCase("localhost" + port) || host.equals("127.0.0.1" + port) || host.equalsIgnoreCase("[::1]" + port)) && request.getRequestHeaders().getValue("Origin") == null;
+        return host != null && host.length() > 0 && (!server.isLocalhostOnly() || host.equalsIgnoreCase("localhost" + port) || host.equals("127.0.0.1" + port) || host.equalsIgnoreCase("[::1]" + port)) && request.getRequestHeaders().getValue("Origin") == null;
     }
 
     private boolean reply(HttpResponse response, ResponseCode code, String json) throws BasicRemoteAPIException {

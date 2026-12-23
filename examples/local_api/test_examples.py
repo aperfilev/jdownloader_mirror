@@ -102,6 +102,14 @@ class ExamplesTest(unittest.TestCase):
         self.assertEqual(parse_qs(urlsplit(path).query), {"search": ["a & b"], "offset": ["2"], "limit": ["3"]})
         self.assertEqual(json.loads(result.stdout)[0]["id"], "42")
 
+    def test_explicit_host(self):
+        result = self.run_example("list_downloads.py", "--host", "localhost")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(len(Handler.requests), 1)
+        result = self.run_example("list_downloads.py", "--host", "bad/host")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(len(Handler.requests), 1)
+
     def test_actions_and_verification_status(self):
         for script, action, extra in [
             ("retry_download.py", "retry", []),

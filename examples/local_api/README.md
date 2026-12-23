@@ -45,10 +45,13 @@ non-success verification statuses, and return a nonzero exit code for HTTP,
 connection, or input errors. Inspect the returned `status` to determine the
 result of verification.
 
-Each script accepts `--port` (default `9667`) and `--timeout` in seconds
+Each script accepts `--host` (default `127.0.0.1`), `--port` (default `9667`) and `--timeout` in seconds
 (default `300`); verification of large files may need a longer timeout. Use
-`--help` for details. Scripts connect directly to `127.0.0.1` and ignore proxy
-settings. The local API has no authentication; any local process can use it.
+`--help` for details. To reach JDownloader on another machine, use for example
+`python examples\local_api\list_downloads.py --host 192.168.1.10`.
+Scripts ignore proxy settings. The API has no authentication or encryption;
+any client that can connect can manage downloads. Restrict port `9667` to
+trusted devices in your firewall.
 
 ## Shell
 
@@ -67,9 +70,11 @@ sh examples/local_api/sh/remove_download.sh 12345 --yes
 ```
 
 Omit `--folder` to use JDownloader's default. Use a destination absolute
-on the machine running JDownloader. Set `JD_API_PORT` (default `9667`) or
+on the machine running JDownloader. Set `JD_API_HOST` (default `127.0.0.1`),
+`JD_API_PORT` (default `9667`), or
 `JD_API_TIMEOUT` in seconds (default `300`) to override connection settings.
 For example, `JD_API_TIMEOUT=1800 sh examples/local_api/sh/verify_download.sh 12345`.
+For a remote JDownloader, use `JD_API_HOST=192.168.1.10 sh examples/local_api/sh/list_downloads.sh`.
 The same asynchronous submission, retry, removal and verification limitations
 described above apply. The scripts bypass proxies, return nonzero on HTTP or
 connection errors, and print the server response, including verification statuses.

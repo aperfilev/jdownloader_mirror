@@ -4,20 +4,24 @@
 
 The source-built JDownloader application exposes a local HTTP API for submitting links and managing entries in the download list.
 
-- Base URL: `http://127.0.0.1:9667`
+- Base URL: `http://127.0.0.1:9667` locally, or `http://<JDownloader-LAN-IP>:9667` remotely
 - Default port: `9667`
-- Allowed hosts: `127.0.0.1`, `localhost`, and `[::1]`
-- Binding: loopback only
+- Allowed hosts: any nonempty Host header by default
+- Binding: all network interfaces by default
 - Authentication: none
 - Methods: `GET` and `POST`
 - Response format: JSON
 
-The API is local only. Do not expose it through a network proxy or port-forwarding service because any local process can use it.
+**The API has no authentication or encryption.** Any client that can connect can
+view and manage downloads. All-interface binding can expose the API beyond the
+LAN: restrict port `9667` to trusted devices with a firewall and do not
+port-forward it. Network firewall settings can also block LAN access.
 
 The server is configured in Advanced Settings with:
 
 - `RemoteAPIConfig.localdownloadapienabled`
 - `RemoteAPIConfig.localdownloadapiport`
+- `RemoteAPIConfig.localdownloadapilocalhostonly` (default `false`; set to `true` to bind only to localhost)
 
 Changing these settings requires a restart.
 
@@ -30,7 +34,9 @@ X-AppWork: 1
 Host: 127.0.0.1:9667
 ```
 
-Browser-origin requests are rejected, and requests with a non-loopback `Host` header are rejected.
+Browser-origin requests are rejected. In localhost-only mode, requests with a
+non-loopback `Host` header are also rejected. In all-interface mode, the Host
+header can contain the JDownloader machine's LAN address or hostname.
 
 POST requests must also:
 
@@ -233,7 +239,7 @@ For `match` or `mismatch`, the response also includes:
 |---:|---|
 | `200` | Request accepted or completed successfully. |
 | `400` | Malformed JSON, invalid JSON object, incomplete body, invalid ID, invalid pagination, or invalid field value. |
-| `403` | Browser-origin request or invalid loopback/Host restriction. |
+| `403` | Browser-origin request or invalid Host in localhost-only mode. |
 | `404` | Download ID not found. |
 | `409` | Retry conflicts with the entry state, or verify is not valid for a running/unfinished entry or because the file changed during checking. |
 | `413` | Request body exceeds 1 MiB. |
@@ -277,6 +283,7 @@ The repository includes Python 3 command-line examples using only the standard l
 ```powershell
 python examples/local_api/add_downloads.py "https://example.com/file" --folder "C:\Downloads"
 python examples/local_api/list_downloads.py
+python examples/local_api/list_downloads.py --host 192.168.1.10
 python examples/local_api/retry_download.py 42
 python examples/local_api/remove_download.py 42 --yes
 python examples/local_api/verify_download.py 42 --timeout 1800

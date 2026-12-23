@@ -4,8 +4,13 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.Inet4Address;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.NetworkInterface;
 import java.net.Socket;
 import java.util.ArrayList;
+import java.util.Enumeration;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -15,7 +20,6 @@ import jd.controlling.linkcollector.LinkOrigin;
 
 import org.appwork.storage.JSonStorage;
 import org.appwork.testframework.AWTest;
-import org.appwork.utils.net.httpconnection.RequestMethod;
 import org.appwork.utils.net.httpserver.HttpServer;
 import org.jdownloader.api.LocalDownloadApi;
 import org.jdownloader.api.LocalDownloadOperations;
@@ -40,8 +44,7 @@ public class LocalDownloadApiTest extends AWTest {
         assertTrue(!job.isDeepAnalyse(), "API jobs must try the normal crawl first");
         assertTrue(!new LinkCollectingJob(LinkOrigin.MYJD.getLinkOriginDetails(), "x").isAutoConfirmDeepAnalyse(), "Other jobs must retain the confirmation dialog");
         final HttpServer server = new HttpServer(0);
-        server.setLocalhostOnly(true);
-        server.setAllowedMethods(RequestMethod.GET, RequestMethod.POST);
+        LocalDownloadApi.configureServer(server, true);
         server.registerRequestHandler(new LocalDownloadApi(server, new LocalDownloadApi.Submitter() {
             @Override
             public long submit(String links, String downloadFolder) {
@@ -134,10 +137,62 @@ public class LocalDownloadApiTest extends AWTest {
         } finally {
             server.shutdown();
         }
+        final HttpServer lanServer = new HttpServer(0);
+        LocalDownloadApi.configureServer(lanServer, false);
+        lanServer.registerRequestHandler(new LocalDownloadApi(lanServer, new LocalDownloadApi.Submitter() {
+            @Override
+            public long submit(String links, String downloadFolder) {
+                return 42;
+            }
+        }, new LocalDownloadOperations() {
+            @Override
+            public List<Map<String, Object>> list(String value, int start, int count) {
+                return new ArrayList<Map<String, Object>>();
+            }
+        }));
+        lanServer.start();
+        try {
+            assertTrue(!lanServer.isLocalhostOnly(), "LAN server must bind all interfaces");
+            assertTrue(((InetSocketAddress) lanServer.getLocalAddresses().get(0)).getAddress().isAnyLocalAddress(), "LAN server must bind a wildcard address");
+            final int port = lanServer.getActualPort();
+            String response = request(port, "GET", "/downloads", "192.168.1.10:" + port, null, null, null);
+            assertTrue(response.startsWith("HTTP/1.1 200"), response);
+            response = request(port, "GET", "/downloads", "jdownloader.local:" + port, null, null, null);
+            assertTrue(response.startsWith("HTTP/1.1 200"), response);
+            response = request(port, "POST", "/downloads", "192.168.1.10:" + port, "application/json", null, "{\"links\":\"https://example.com/a\"}");
+            assertTrue(response.startsWith("HTTP/1.1 200"), response);
+            response = request(port, "POST", "/downloads", "192.168.1.10:" + port, "application/json", "https://example.com", "{\"links\":\"x\"}");
+            assertTrue(response.startsWith("HTTP/1.1 403"), response);
+            final Enumeration<NetworkInterface> interfaces = NetworkInterface.getNetworkInterfaces();
+            boolean checkedNetworkAddress = false;
+            while (interfaces != null && interfaces.hasMoreElements() && !checkedNetworkAddress) {
+                final NetworkInterface network = interfaces.nextElement();
+                if (!network.isUp() || network.isLoopback()) {
+                    continue;
+                }
+                final Enumeration<InetAddress> addresses = network.getInetAddresses();
+                while (addresses.hasMoreElements()) {
+                    final InetAddress address = addresses.nextElement();
+                    if (address instanceof Inet4Address && !address.isLoopbackAddress() && !address.isLinkLocalAddress()) {
+                        final String networkHost = address.getHostAddress();
+                        response = request(networkHost, port, "GET", "/downloads", networkHost + ":" + port, null, null, null);
+                        assertTrue(response.startsWith("HTTP/1.1 200"), response);
+                        checkedNetworkAddress = true;
+                        break;
+                    }
+                }
+            }
+        } finally {
+            lanServer.shutdown();
+        }
     }
 
     private String request(int port, String method, String path, String host, String contentType, String origin, String body) throws Exception {
-        final Socket socket = new Socket("127.0.0.1", port);
+        return request("127.0.0.1", port, method, path, host, contentType, origin, body);
+    }
+
+    private String request(String address, int port, String method, String path, String host, String contentType, String origin, String body) throws Exception {
+        final Socket socket = new Socket(address, port);
         socket.setSoTimeout(5000);
         try {
             final byte[] bytes = body == null ? new byte[0] : body.getBytes("UTF-8");

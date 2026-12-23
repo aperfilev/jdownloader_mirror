@@ -87,7 +87,9 @@ the source build.
 
 Local download API
 ------------------
-The source-built application starts a loopback-only HTTP server on port `9667`.
+The source-built application starts an HTTP server on all network interfaces
+on port `9667` by default. From another machine, replace `127.0.0.1` in the
+examples below with the JDownloader machine's LAN IP address.
 Submit links as a JSON string (separate multiple links with newlines):
 
 ```bash
@@ -142,15 +144,21 @@ unfinished links return HTTP 409; a file that changes while being checked return
 409 with `changed`. A checksum calculation error returns HTTP 500. The
 verification result is a snapshot, not a guarantee against later file changes.
 
-Advanced Settings exposes `RemoteAPIConfig.localdownloadapienabled` and
-`RemoteAPIConfig.localdownloadapiport` (defaults: enabled, `9667`); changes
+Advanced Settings exposes `RemoteAPIConfig.localdownloadapienabled`,
+`RemoteAPIConfig.localdownloadapiport`, and
+`RemoteAPIConfig.localdownloadapilocalhostonly` (defaults: enabled, `9667`,
+and `false`); set the last to `true` to restrict the API to localhost. Changes
 require a restart. Startup errors such as a port conflict are logged. The
 endpoint accepts at most 1 MiB, requires `Content-Length` and uncompressed
 `application/json` for POST requests, requires `X-AppWork: 1` for all requests,
-and rejects browser-origin requests and non-loopback Host
-headers. Invalid input returns HTTP 400, an unsupported content type returns
-415, and an oversized request returns 413. It has no authentication: **any
-local process can submit links**. Do not expose it through a network proxy.
+and rejects browser-origin requests. In localhost-only mode it also rejects
+non-loopback Host headers. Invalid input returns HTTP 400, an unsupported
+content type returns 415, and an oversized request returns 413. **There is no
+authentication or encryption:** any client that can connect can view and
+manage downloads. Binding all interfaces is not LAN-only; firewall and router
+rules determine whether the API is reachable from untrusted networks or the
+internet. Restrict port `9667` to trusted devices in your firewall, and do not
+port-forward it.
 This endpoint is separate from the deprecated API and is available only in the
 source-built application.
 

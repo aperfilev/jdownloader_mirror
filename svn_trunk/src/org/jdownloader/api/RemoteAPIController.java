@@ -350,7 +350,7 @@ public class RemoteAPIController {
         final RemoteAPIConfig localDownloadConfig = JsonConfig.create(RemoteAPIConfig.class);
         if (localDownloadConfig.isLocalDownloadApiEnabled()) {
             try {
-                LocalDownloadApi.start(localDownloadConfig.getLocalDownloadApiPort());
+                LocalDownloadApi.start(localDownloadConfig.getLocalDownloadApiPort(), localDownloadConfig.isLocalDownloadApiLocalhostOnly());
             } catch (IOException e) {
                 logger.log(e);
             }

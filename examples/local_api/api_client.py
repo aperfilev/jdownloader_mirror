@@ -1,7 +1,9 @@
 """Shared HTTP and command-line helpers for the local API examples."""
 
 import argparse
+import ipaddress
 import json
+import re
 import sys
 from urllib.error import HTTPError, URLError
 from urllib.request import ProxyHandler, Request, build_opener
@@ -33,8 +35,19 @@ def download_id(value):
     return value
 
 
+def host_name(value):
+    try:
+        address = ipaddress.ip_address(value)
+        return "[{}]".format(value) if address.version == 6 else value
+    except ValueError:
+        if not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?", value):
+            raise argparse.ArgumentTypeError("host must be a hostname or IP address")
+        return value
+
+
 def parser(description):
     result = argparse.ArgumentParser(description=description)
+    result.add_argument("--host", type=host_name, default="127.0.0.1", help="JDownloader hostname or IP address (default: 127.0.0.1)")
     result.add_argument("--port", type=port_number, default=9667, help="local API port (default: 9667)")
     result.add_argument("--timeout", type=positive_timeout, default=300, help="request timeout in seconds (default: 300)")
     return result
@@ -46,7 +59,7 @@ def request(args, path, body=None):
     if body is not None:
         headers["Content-Type"] = "application/json"
     req = Request(
-        "http://127.0.0.1:{}{}".format(args.port, path),
+        "http://{}:{}{}".format(args.host, args.port, path),
         data=data,
         headers=headers,
         method="GET" if body is None else "POST",

@@ -35,6 +35,7 @@ class ShellExamplesTest(unittest.TestCase):
     def run_example(self, name, *args):
         env = os.environ.copy()
         env["JD_API_PORT"] = str(self.server.server_port)
+        env["JD_API_HOST"] = "localhost"
         env["HTTP_PROXY"] = "http://127.0.0.1:1"
         env["NO_PROXY"] = ""
         return subprocess.run(

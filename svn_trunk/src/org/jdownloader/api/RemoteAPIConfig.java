@@ -16,7 +16,7 @@ public interface RemoteAPIConfig extends ConfigInterface {
     @DefaultBooleanValue(true)
     @AboutConfig
     @RequiresRestart("A JDownloader Restart is Required")
-    @DescriptionForConfigEntry("Enable the local download submission API. Any local process can submit links. Changes require a restart.")
+    @DescriptionForConfigEntry("Enable the download API. It has no authentication; any client able to connect can manage downloads. Changes require a restart.")
     boolean isLocalDownloadApiEnabled();
 
     void setLocalDownloadApiEnabled(boolean enabled);
@@ -24,10 +24,18 @@ public interface RemoteAPIConfig extends ConfigInterface {
     @DefaultIntValue(9667)
     @AboutConfig
     @RequiresRestart("A JDownloader Restart is Required")
-    @DescriptionForConfigEntry("Loopback port for the local download submission API. Changes require a restart.")
+    @DescriptionForConfigEntry("Port for the download API. Changes require a restart.")
     int getLocalDownloadApiPort();
 
     void setLocalDownloadApiPort(int port);
+
+    @DefaultBooleanValue(false)
+    @AboutConfig
+    @RequiresRestart("A JDownloader Restart is Required")
+    @DescriptionForConfigEntry("Restrict the download API to localhost. When disabled, it listens on all interfaces without authentication or encryption; any reachable client can manage downloads. Restrict access with a firewall. Changes require a restart.")
+    boolean isLocalDownloadApiLocalhostOnly();
+
+    void setLocalDownloadApiLocalhostOnly(boolean localhostOnly);
 
     @DefaultBooleanValue(true)
     @AboutConfig
